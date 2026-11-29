@@ -1,0 +1,204 @@
+{
+  "host": "Debian 13 x86_64, isolated RoboStack Jazzy",
+  "packages": {
+    "python": {
+      "version": "3.14.10",
+      "build_string": "hcd007b5_100_cp314",
+      "channel": "conda-forge"
+    },
+    "ros2-rclpy": {
+      "version": "7.1.13",
+      "build_string": "np2py314h53a0733_31",
+      "channel": "robostack-jazzy"
+    },
+    "ros2-rmw-fastrtps-cpp": {
+      "version": "8.4.5",
+      "build_string": "np2py314h53a0733_31",
+      "channel": "robostack-jazzy"
+    },
+    "ros2-rosbag2-py": {
+      "version": "0.26.11",
+      "build_string": "np2py314h53a0733_31",
+      "channel": "robostack-jazzy"
+    },
+    "ros2-rosbag2-storage-mcap": {
+      "version": "0.26.11",
+      "build_string": "np2py314h53a0733_31",
+      "channel": "robostack-jazzy"
+    }
+  },
+  "runs": [
+    {
+      "scope": "local DDS -> rosbag2 MCAP -> native CDR -> SDK; structured markers, not camera or robot",
+      "rmw": "rmw_fastrtps_cpp",
+      "recorded": 4,
+      "type": [
+        "std_msgs/msg/String",
+        "cdr"
+      ],
+      "bagfiles": [
+        "recorded_0.mcap",
+        "recorded_1.mcap"
+      ],
+      "split_required": true,
+      "open_segment_recall": {
+        "value": "shelf",
+        "evidence": [
+          "prefix:2"
+        ],
+        "while_recording": true
+      },
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "recall": {
+        "task_only": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        },
+        "always_on": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        }
+      }
+    },
+    {
+      "scope": "local DDS -> rosbag2 MCAP -> native CDR -> SDK; structured markers, not camera or robot",
+      "rmw": "rmw_fastrtps_cpp",
+      "recorded": 4,
+      "type": [
+        "std_msgs/msg/String",
+        "cdr"
+      ],
+      "bagfiles": [
+        "recorded_0.mcap",
+        "recorded_1.mcap"
+      ],
+      "split_required": true,
+      "open_segment_recall": {
+        "value": "shelf",
+        "evidence": [
+          "prefix:2"
+        ],
+        "while_recording": true
+      },
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "recall": {
+        "task_only": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        },
+        "always_on": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        }
+      }
+    },
+    {
+      "scope": "local DDS -> rosbag2 MCAP -> native CDR -> SDK; structured markers, not camera or robot",
+      "rmw": "rmw_fastrtps_cpp",
+      "recorded": 4,
+      "type": [
+        "std_msgs/msg/String",
+        "cdr"
+      ],
+      "bagfiles": [
+        "recorded_0.mcap",
+        "recorded_1.mcap"
+      ],
+      "split_required": true,
+      "open_segment_recall": {
+        "value": "shelf",
+        "evidence": [
+          "prefix:2"
+        ],
+        "while_recording": true
+      },
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "recall": {
+        "task_only": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        },
+        "always_on": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        }
+      }
+    },
+    {
+      "scope": "local DDS -> rosbag2 MCAP -> native CDR -> SDK; structured markers, not camera or robot",
+      "rmw": "rmw_fastrtps_cpp",
+      "recorded": 4,
+      "type": [
+        "std_msgs/msg/String",
+        "cdr"
+      ],
+      "bagfiles": [
+        "recorded_0.mcap",
+        "recorded_1.mcap"
+      ],
+      "split_required": true,
+      "open_segment_recall": {
+        "value": "shelf",
+        "evidence": [
+          "prefix:2"
+        ],
+        "while_recording": true
+      },
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "recall": {
+        "task_only": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        },
+        "always_on": {
+          "status": "ok",
+          "value": "drawer",
+          "evidence": [
+            "canary:4"
+          ]
+        }
+      }
+    }
+  ]
+}

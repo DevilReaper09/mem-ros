@@ -1,0 +1,69 @@
+{
+  "utc_started": "2026-11-29T06:05:49.033008+00:00",
+  "scope": "local paired structured-observation fixture; no ROS/DDS, video, model, or robot",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "verification/paired_replay.py",
+    "--out",
+    "verification/results/paired16",
+    "--seeds",
+    "12",
+    "--frames",
+    "16",
+    "--deadlines-ms",
+    "5",
+    "100"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "sqlite": "3.53.1",
+  "sources_sha256": {
+    "robot_memory/__init__.py": "450fda5a017f430ae443be728eb0ad47d7333f4ec1c38bbba1e1b45c0123967d",
+    "robot_memory/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+    "robot_memory/cli.py": "62b62635e9b63abb2134ce13592b6a4dc09ecafc96556b98de1ffd06fd889b81",
+    "robot_memory/evidence.py": "3dd7d87258d3c8ed3a6bdffa38570947846bada9f345d0db736ae2042508c4cb",
+    "robot_memory/memory.py": "1480b5e49f3b3eb7489042f76dc0bd111a4692942fb4c1a5bfc2427cc3702a12",
+    "robot_memory/model.py": "99486433285ffd8aa118a592d44319756278554e110a6c913e58fa07f6a8c7d8",
+    "robot_memory/plugins.py": "76b75b7a80acdf23b4248ab61d4a1340ed3abb6d72b56e0accbd56e9c16000e9",
+    "robot_memory/storage.py": "772d200f07af32073dd6974ea71fd29468c6fc4741d27808fc15dd42e6100e97"
+  },
+  "benchmark_sha256": "b813f9071480ec1365dce76ac22ac54184adf959d5c8160209322f94c6a81fed",
+  "truth": {
+    "no_change": "target last observed at its initial location",
+    "changed": "target last observed at the other location"
+  },
+  "accepted_inputs_per_arm": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "deadlines_ms": [
+    5,
+    100
+  ],
+  "budgets": {
+    "query": "same external wall deadline within a pair",
+    "read_limit": 4096,
+    "segment_size": 4,
+    "write_limit": 16,
+    "idle": "one explicit writer tick per bounded-idle episode; zero for on-demand"
+  },
+  "paired": "same ordered trace and query cutoff; independent fresh store for each condition and deadline",
+  "notes": [
+    "CPU is process CPU time, not isolated hardware utilization; disk bytes are logical file sizes, not physical writes.",
+    "Grounding requires the latest target observation ID and no invalid or future evidence ID.",
+    "Only in-process emitted synthetic input counts are directly known; ROS transport loss is not observable.",
+    "One cold-store query per arm; OS caches are not flushed; alternate arm order on consecutive seeds.",
+    "No 'winner' release threshold. Timings are observations on this machine, not real-time guarantees."
+  ]
+}

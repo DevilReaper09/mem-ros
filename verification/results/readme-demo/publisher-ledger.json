@@ -1,0 +1,22 @@
+[
+  {
+    "entity": "cup",
+    "location": "shelf",
+    "fixture_seq": 1
+  },
+  {
+    "entity": "cup",
+    "location": "shelf",
+    "fixture_seq": 2
+  },
+  {
+    "entity": "cup",
+    "location": "drawer",
+    "fixture_seq": 3
+  },
+  {
+    "entity": "cup",
+    "location": "drawer",
+    "fixture_seq": 4
+  }
+]

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" role="img" aria-labelledby="title desc">
+  <title id="title">ROS 2 Memory Lab architecture</title>
+  <desc id="desc">Observations are captured in a raw log. A configurable writer and consolidator produce episodic events and semantic facts. A retriever checks eligible evidence and sends an answer to a policy that remains in control.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#6ddacf"/></marker>
+    <style>
+      text {font-family:system-ui,sans-serif;fill:#edf6fe}
+      .label {font-size:15px;font-weight:700;letter-spacing:1.6px;fill:#8ce5db}
+      .title {font-size:19px;font-weight:700}
+      .sub {font-size:14px;fill:#b5c8dc}
+      .line {stroke:#6ddacf;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="920" height="320" rx="20" fill="#101b2a"/>
+  <text class="label" x="32" y="43">ROS 2 MEMORY LAB</text>
+  <text class="sub" x="32" y="69">Swap memory components without replacing the policy</text>
+  <g stroke="#44637a" fill="#17283b">
+    <rect x="32" y="94" width="258" height="83" rx="12"/>
+    <rect x="331" y="94" width="258" height="83" rx="12"/>
+    <rect x="630" y="94" width="258" height="83" rx="12"/>
+    <rect x="331" y="211" width="258" height="79" rx="12"/>
+    <rect x="630" y="211" width="258" height="79" rx="12" stroke="#6ddacf"/>
+  </g>
+  <g>
+    <text class="title" x="50" y="128">01  Capture</text><text class="sub" x="50" y="152">ROS 2 observations → raw log</text>
+    <text class="title" x="349" y="128">02  Write + consolidate</text><text class="sub" x="349" y="152">Swappable background modules</text>
+    <text class="title" x="648" y="128">03  Store</text><text class="sub" x="648" y="152">Episodic events + semantic facts</text>
+    <text class="title" x="648" y="244">04  Retrieve</text><text class="sub" x="648" y="266">Answer + evidence IDs or abstain</text>
+    <text class="title" x="349" y="244">05  Policy</text><text class="sub" x="349" y="266">Requests recall; owns actions</text>
+  </g>
+  <path class="line" d="M295 136H325"/><path class="line" d="M594 136H624"/>
+  <path class="line" d="M759 182V205"/><path class="line" d="M625 259H595"/><path class="line" d="M594 240H624"/>
+  <path d="M214 182V303H750Q759 303 759 294" fill="none" stroke="#6ddacf" stroke-dasharray="4 5" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="sub" x="53" y="277">Raw evidence is</text><text class="sub" x="53" y="296">available to recall.</text>
+</svg>

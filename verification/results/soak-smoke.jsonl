@@ -1,0 +1,5 @@
+{"interval_s": 0.1, "kind": "start", "max_hours": 0.03, "max_rounds": 3, "platform": "Linux-6.18.57-x86_64-with-glibc2.41", "python": "3.12.14", "suite": ["/tmp/ros2-memory-lab-venv/bin/python", "-m", "unittest", "discover", "-s", "tests", "-v"], "timeout_s": 15.0, "utc": "2026-11-29T06:10:16.321671+00:00"}
+{"duration_s": 0.81948, "kind": "round", "output_bytes": 6394, "returncode": 0, "round": 1, "skipped": 0, "status": "passed", "tests": 38, "utc": "2026-11-29T06:10:17.141230+00:00"}
+{"duration_s": 0.81623, "kind": "round", "output_bytes": 6394, "returncode": 0, "round": 2, "skipped": 0, "status": "passed", "tests": 38, "utc": "2026-11-29T06:10:18.057724+00:00"}
+{"duration_s": 0.76958, "kind": "round", "output_bytes": 6394, "returncode": 0, "round": 3, "skipped": 0, "status": "passed", "tests": 38, "utc": "2026-11-29T06:10:18.927566+00:00"}
+{"duration_s": 2.60728, "exit": 0, "kind": "end", "reason": "max_rounds", "rounds": 3, "total_test_invocations": 114, "utc": "2026-11-29T06:10:18.927631+00:00"}

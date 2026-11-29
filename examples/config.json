@@ -1,0 +1,15 @@
+{
+  "schema": "robot-memory.config.v1",
+  "writer": "pick_events",
+  "retriever": "evidence",
+  "consolidator": "off",
+  "store": "sqlite",
+  "mode": "always_on",
+  "segment_size": 4,
+  "read_limit": 4096,
+  "write_limit": 128,
+  "read_slots": 2,
+  "max_read_bytes": 16777216,
+  "evidence_format": "jsonl",
+  "topics": ["/pick/outcome", "/object/location", "/camera", "/joint_states"]
+}
