@@ -1,6 +1,6 @@
 # mem-ros usage guide
 
-This is the reference for the Python SDK (`robot_memory`), the `mem-ros` CLI, configuration, plugins and the optional ROS 2 node. For the design rationale, see [architecture.md](architecture.md).
+mem-ros is an SDK for building embodied AI with memory. This is the reference for its Python SDK (`robot_memory`), the `mem-ros` CLI, configuration, plugins and the optional ROS 2 node. For the design rationale, see [architecture.md](architecture.md).
 
 - [Core workflow](#core-workflow)
 - [Data types](#data-types)

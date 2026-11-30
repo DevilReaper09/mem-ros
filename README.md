@@ -1,8 +1,8 @@
 # mem-ros
 
-**Evidence-backed memory for ROS 2 robots.** mem-ros records a robot's sensor history and answers questions such as *"where did I last see the mug?"* or *"did my last grasp slip?"*. Each answer cites the exact observations behind it, respects a deadline, and is limited to what the robot knew at decision time. When memory can't answer reliably, it says `unknown`, `stale`, `conflict` or `timeout` instead of guessing. The policy still decides what to do.
+**A Python SDK for building embodied AI with memory.** mem-ros gives ROS 2 robots and embodied agents a memory layer you can program against. Plug in your own memory algorithms to write, consolidate and retrieve memories. mem-ros records a robot's sensor history and answers questions such as *"where did I last see the mug?"* or *"did my last grasp slip?"*. Each answer cites the exact observations behind it, respects a deadline, and is limited to what the robot knew at decision time. When memory can't answer reliably, it says `unknown`, `stale`, `conflict` or `timeout` instead of guessing. The policy still decides what to do.
 
-You can swap the memory algorithm (writer, retriever, consolidator or database) without touching the policy, then compare different algorithms on the same recorded history.
+Memory algorithms are plugins. Writers, retrievers, consolidators and stores sit behind small Python interfaces, so you can develop a new algorithm, drop it into a robot's policy loop without changing the policy, and compare it against other algorithms on the same recorded history.
 
 ![mem-ros architecture: capture observations, write and consolidate memory, store events and facts, then retrieve evidence for the policy.](docs/assets/memory-flow.svg)
 

@@ -1,6 +1,6 @@
 # Related work
 
-mem-ros is an integration and evaluation project, not a new memory algorithm. ROS recording, episodic retrieval, semantic search and memory consolidation all have working precedents. This page maps the landscape, shows where mem-ros fits, and lists what it deliberately borrows rather than rebuilds. Star counts and activity were read from the GitHub API on 2026-11-29.
+mem-ros is an SDK for embodied AI development with memory algorithms: it provides the contracts, storage, evidence log and plugin interfaces, rather than one fixed memory algorithm. ROS recording, episodic retrieval, semantic search and memory consolidation all have working precedents. This page maps the landscape, shows where mem-ros fits, and lists what it builds on rather than rebuilds. Star counts and activity were read from the GitHub API on 2026-11-29.
 
 ## Landscape
 
@@ -9,7 +9,7 @@ mem-ros is an integration and evaluation project, not a new memory algorithm. RO
 | Project | ★ | What it does | Relation to mem-ros |
 | --- | ---: | --- | --- |
 | [NVIDIA ReMEmbR](https://github.com/NVIDIA-AI-IOT/remembr) | 364 | Captions robot video with a VLM, stores captions with time and pose in a vector DB (Milvus), and lets an LLM agent answer long-horizon spatial and temporal questions. ROS 2 via rclpy. | The best-known system in this space. It optimizes answer quality over hours of video. mem-ros instead asks whether an answer is causally valid, evidence-backed and on time, so ReMEmbR is a natural candidate retriever plugin. |
-| [eMEM](https://github.com/automatika-robotics/emem) + [EmbodiedAgents](https://github.com/automatika-robotics/embodied-agents) | 15 / 81 | A hybrid spatio-temporal memory with episodes, summaries and consolidation, exposed as a ROS 2 component with tool calls. Ships its own benchmark and ablations. | The closest overlap with the full idea. It is a deployable stack, whereas mem-ros is a test bench that holds input fixed and swaps one component at a time. |
+| [eMEM](https://github.com/automatika-robotics/emem) + [EmbodiedAgents](https://github.com/automatika-robotics/embodied-agents) | 15 / 81 | A hybrid spatio-temporal memory with episodes, summaries and consolidation, exposed as a ROS 2 component with tool calls. Ships its own benchmark and ablations. | The closest overlap with the full idea. It is a deployable stack, whereas mem-ros is an SDK: eMEM's algorithms could run as mem-ros plugins under the same contract. |
 | [RobotMem](https://github.com/robotmem/robotmem) | 30 | A persistent experience store with hybrid text, vector and spatial search, an MCP server and a ROS recall service. | A candidate retriever or whole-system baseline. Its recall request has no as-of cutoff or deadline field, which is exactly what mem-ros adds. |
 | [Embodied-RAG](https://github.com/quanting-xie/Embodied_RAG) | 58 | A hierarchical semantic memory built from navigation experience, used for retrieval-augmented answers. | Research code for the retrieval stage only, and a candidate retriever plugin. |
 | [MemoryVLA](https://github.com/shihao1895/MemoryVLA) | 382 | Adds a perceptual-cognitive memory bank inside a vision-language-action policy for long-horizon manipulation. | Memory lives *inside* the policy. mem-ros keeps memory outside the policy, as an auditable service, so the two are complementary. |
@@ -56,11 +56,11 @@ Most projects above compete on **what** to remember and **how well** to retrieve
 | Every answer cites raw evidence that is re-verified against checksums | ✔ | Usually a similarity score or caption, without a verified link to raw bytes |
 | Hard caller deadline with explicit `timeout`, `unknown`, `stale` and `conflict` | ✔ | Usually best-effort latency, and a top-k result is always returned |
 | A model may only propose; proposals never become facts | ✔ | LLM-written memories are usually authoritative |
-| The same history replayed against swapped components (A/B harness) | ✔ | Each system benchmarks itself end to end |
+| Plugin interfaces for each memory stage, with the same history replayable across algorithms | ✔ | Each system benchmarks itself end to end |
 | Semantic or vector search, images, 3D/spatial memory | ✘ | ✔ in ReMEmbR, eMEM, Hydra and ConceptGraphs |
 | Scale (months of data, multi-robot) | ✘, single host | Varies |
 
-**Takeaway.** mem-ros is meant to sit *around* systems like ReMEmbR or eMEM as the contract and evaluation layer, not to replace them. The natural next step is a ReMEmbR- or eMEM-backed retriever plugin evaluated under the same cutoffs and deadlines, and a scene-graph writer (Hydra or ConceptGraphs) that turns detections into evidence-backed `last_location` events.
+**Takeaway.** mem-ros is the SDK layer that systems like ReMEmbR or eMEM can plug into. It supplies the policy-facing contract, evidence and deadlines, while their algorithms supply the intelligence. The natural next step is a ReMEmbR- or eMEM-backed retriever plugin evaluated under the same cutoffs and deadlines, and a scene-graph writer (Hydra or ConceptGraphs) that turns detections into evidence-backed `last_location` events.
 
 ## Detailed baselines
 

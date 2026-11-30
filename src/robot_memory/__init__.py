@@ -1,4 +1,4 @@
-"""SDK for single-host, episode-scoped memory orchestration."""
+"""mem-ros: SDK for embodied AI development with pluggable memory algorithms."""
 
 from .memory import Client, Memory, ProposalDeadline, select_action
 from .model import (

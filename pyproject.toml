@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mem-ros"
 version = "0.1.0"
-description = "Pluggable, evidence-backed memory for ROS 2 robots"
+description = "SDK for embodied AI development with pluggable, evidence-backed memory algorithms"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
