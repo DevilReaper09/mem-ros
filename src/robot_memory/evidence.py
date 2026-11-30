@@ -201,7 +201,6 @@ class EvidenceLog:
         os.replace(tmp, meta)
         self._segments.setdefault(s, []).append(seg)
         del self._active[s]
-        return seg
 
     def flush(self):
         with self._lock:
@@ -319,7 +318,7 @@ class EvidenceLog:
                 break
             if seg.last <= after_seq:
                 continue
-            selected = [seq for seq, t, topic in seg.rows if eligible((seq, t, topic))]
+            selected = {row[0] for row in seg.rows if eligible(row)}
             if not selected:
                 continue
             try:
@@ -333,18 +332,13 @@ class EvidenceLog:
                 return Window("partial", tuple(res), str(e), consumed)
             except EvidenceError as e:
                 return Window("unavailable", tuple(res), str(e), consumed)
-            ids = set(selected)
             for row in data:
-                if row.seq in ids:
+                if row.seq in selected:
                     if len(res) == maxcount:
                         return Window(
                             "partial", tuple(res), "sample count limit", consumed
                         )
                     res.append(row)
-        status = "pending" if any(eligible(row) for row in active) else "complete"
-        return Window(
-            status,
-            tuple(res),
-            "unsealed capture" if status == "pending" else "",
-            consumed,
-        )
+        if any(eligible(row) for row in active):
+            return Window("pending", tuple(res), "unsealed capture", consumed)
+        return Window("complete", tuple(res), "", consumed)

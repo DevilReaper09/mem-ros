@@ -3,10 +3,11 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ros2-memory-lab"
+name = "mem-ros"
 version = "0.1.0"
-description = "Local test harness for pluggable robot memory"
+description = "Pluggable, evidence-backed memory for ROS 2 robots"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
 
@@ -14,7 +15,7 @@ dependencies = []
 mcap = ["mcap>=1.2,<2"]
 
 [project.scripts]
-memory-lab = "robot_memory.cli:main"
+mem-ros = "robot_memory.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

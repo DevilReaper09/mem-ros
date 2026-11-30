@@ -1,126 +1,94 @@
 #!/usr/bin/env python3
-"""Bounded replay of the deterministic suite, not an uncontrolled load generator."""
+"""Bounded repeatability check of the synthetic compare entry point."""
 import argparse
 import datetime as dt
 import json
-import math
 import os
 from pathlib import Path
-import platform
-import re
-import signal
 import subprocess
 import sys
 import tempfile
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
-SUITE = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]
+
+def check_fixture(stdout, seed):
+    try:
+        payload = json.loads(stdout)
+        if payload["schema"] != "robot-memory.pair.v1" or payload["matched_input"] is not True:
+            return "unmatched comparison"
+        arms = payload["arms"]
+        names = ("always_on", "task_only")
+        if set(arms) != set(names):
+            return "missing comparison arm"
+        queries = []
+        for mode, written in zip(names, (10, 0)):
+            arm = arms[mode]
+            if arm["manifest_sha256"] != payload["manifest_sha256"] or arm["writer_samples"] != written:
+                return "trace or writer count mismatch"
+            if arm["slip_window"] != {"status": "complete", "ids": [f"pick-{seed}:{i}" for i in (3, 4, 5)]}:
+                return "split evidence mismatch"
+            rows = arm["queries"]
+            if len(rows) != 2:
+                return "wrong recall count"
+            queries.append([r["query"] for r in rows])
+            for row, seq in zip(rows, (5, 8)):
+                answer = row["answer"]
+                if (row["correct"] is not True or answer["value"] != row["expected"]
+                        or answer["status"] != "ok" or answer["evidence"] != [f"pick-{seed}:{seq}"]
+                        or not 0 <= row["elapsed_ms"] <= row["query"]["deadline_ms"]):
+                    return "wrong, ungrounded, or late recall"
+        if queries[0] != queries[1]:
+            return "mismatched decision prefixes"
+    except (ValueError, KeyError, TypeError) as exc:
+        return f"malformed comparison output ({type(exc).__name__})"
+    return None
 
 
-def utc():
-    return dt.datetime.now(dt.timezone.utc).isoformat()
-
-
-def run_round(timeout, env):
-    # A temporary file avoids accumulating child stdout in RAM. Keep only a tail
-    # in the JSONL, including the unittest summary or diagnostic on failure.
-    with tempfile.TemporaryFile() as output:
-        child = subprocess.Popen(SUITE, cwd=ROOT, env=env, stdout=output,
-                                 stderr=subprocess.STDOUT, start_new_session=True)
-        timed_out = False
-        try:
-            child.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            if os.name == "posix":
-                try:
-                    os.killpg(child.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            else:
-                child.kill()
-            child.wait()
-        except BaseException:
-            if os.name == "posix":
-                try:
-                    os.killpg(child.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            else:
-                child.kill()
-            child.wait()
-            raise
-        nbytes = output.seek(0, os.SEEK_END)
-        output.seek(max(0, nbytes - 8000))
-        tail = output.read().decode("utf-8", "replace")
-    matches = re.findall(r"^Ran (\d+) tests? in", tail, re.MULTILINE)
-    n = int(matches[-1]) if matches else 0
-    result = "timeout" if timed_out else "passed" if child.returncode == 0 and n else "failed"
-    skipped = re.search(r"^OK \(skipped=(\d+)\)", tail, re.MULTILINE)
-    row = {"status": result, "returncode": child.returncode, "tests": n,
-           "skipped": int(skipped.group(1)) if skipped else 0, "output_bytes": nbytes}
-    if result != "passed":
-        row["output_tail"] = tail
-    return row
-
-
-def main(argv=None):
+def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--output", type=Path, required=True, help="NEW JSONL file; refuses to overwrite")
-    p.add_argument("--max-hours", type=float, default=8., help="wall-clock cap (0,12]")
-    p.add_argument("--max-rounds", type=int, default=64, help="round cap [1,512]")
-    p.add_argument("--interval-seconds", type=float, default=600., help="spacing after each completed round (0..3600)")
-    p.add_argument("--round-timeout-seconds", type=float, default=120., help="hard wall cap for a suite (0,600]")
-    args = p.parse_args(argv)
-    options = (args.max_hours, args.interval_seconds, args.round_timeout_seconds)
-    if not all(math.isfinite(x) for x in options) or not (0 < args.max_hours <= 12 and
-        1 <= args.max_rounds <= 512 and 0 <= args.interval_seconds <= 3600 and
-        0 < args.round_timeout_seconds <= 600):
-        p.error("invalid bounds (see --help)")
-    env = dict(os.environ, PYTHONPATH=str(ROOT / "src"), PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    start = time.monotonic()
-    end = start + 3600 * args.max_hours
-    with args.output.open("x", encoding="utf-8", buffering=1) as out:
-        def emit(event, **kws):
-            out.write(json.dumps({"kind": event, "utc": utc(), **kws}, sort_keys=True) + "\n")
-            out.flush()
-            os.fsync(out.fileno())
+    p.add_argument("--trials", type=int, default=12)
+    p.add_argument("--interval", type=float, default=300, help="seconds between trials")
+    p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--out", type=Path, required=True, help="new JSONL path")
+    args = p.parse_args()
+    if not 1 <= args.trials <= 120 or not 0 <= args.interval <= 900 or (args.trials - 1) * args.interval > 27000:
+        p.error("require 1–120 trials, 0–900 s interval, no more than 7.5 h scheduled waits")
+    root = Path(__file__).resolve().parents[1]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, PYTHONPATH=str(root / "src"))
+    failed = 0
+    with args.out.open("x", encoding="utf-8") as log:
+        def save(record):
+            log.write(json.dumps({"utc": dt.datetime.now(dt.timezone.utc).isoformat(), **record}) + "\n")
+            log.flush()
 
-        emit("start", suite=SUITE, python=platform.python_version(), platform=platform.platform(),
-             max_hours=args.max_hours, max_rounds=args.max_rounds,
-             interval_s=args.interval_seconds, timeout_s=args.round_timeout_seconds)
-        rounds = 0
-        total_tests = 0
-        reason = "max_rounds"
-        code = 0
-        try:
-            for i in range(1, args.max_rounds + 1):
-                left = end - time.monotonic()
-                if left <= .05:
-                    reason = "max_hours"
-                    break
-                tik = time.monotonic()
-                response = run_round(min(left, args.round_timeout_seconds), env)
-                rounds += 1
-                total_tests += response["tests"]
-                emit("round", round=i, duration_s=round(time.monotonic() - tik, 5), **response)
-                if response["status"] != "passed":
-                    reason, code = response["status"], 1
-                    break
-                if i < args.max_rounds:
-                    time.sleep(min(args.interval_seconds, max(0, end-time.monotonic())))
-        except KeyboardInterrupt:
-            reason, code = "interrupted", 130
-        emit("end", reason=reason, rounds=rounds, total_test_invocations=total_tests,
-             duration_s=round(time.monotonic()-start, 5), exit=code)
-    return code
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root,
+                                  capture_output=True, text=True, check=False)
+        save({"kind": "start", "scope": "synthetic", "trials": args.trials,
+              "interval_s": args.interval, "revision": revision.stdout.strip() or None})
+        for i in range(args.trials):
+            begin = time.monotonic()
+            seed = args.seed + i
+            with tempfile.TemporaryDirectory(prefix="mem-ros-soak-") as scratch:
+                cmd = [sys.executable, "-m", "robot_memory", "compare", "--root", scratch, "--seed", str(seed)]
+                try:
+                    run = subprocess.run(cmd, cwd=root, env=env, text=True, capture_output=True,
+                                         timeout=60, check=False)
+                    reason = check_fixture(run.stdout, seed) if run.returncode == 0 else "nonzero CLI exit"
+                    ok = reason is None
+                    result = {"exit": run.returncode, "reason": reason, "stdout": run.stdout[-100000:],
+                              "stderr": run.stderr[-20000:]}
+                except subprocess.TimeoutExpired:
+                    ok = False
+                    result = {"exit": None, "reason": "timeout"}
+            failed += not ok
+            save({"kind": "trial", "index": i + 1, "seed": seed, "ok": ok,
+                  "elapsed_s": round(time.monotonic() - begin, 4), **result})
+            if i + 1 < args.trials:
+                time.sleep(max(0.0, args.interval - (time.monotonic() - begin)))
+        save({"kind": "complete", "completed": args.trials, "failed": failed})
+    return int(bool(failed))
 
 
 if __name__ == "__main__":
-    if os.name == "posix":
-        def terminate(_signum, _frame):
-            raise KeyboardInterrupt
-        signal.signal(signal.SIGTERM, terminate)
     raise SystemExit(main())

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" role="img" aria-labelledby="title desc">
-  <title id="title">ROS 2 Memory Lab architecture</title>
+  <title id="title">mem-ros architecture</title>
   <desc id="desc">Observations are captured in a raw log. A configurable writer and consolidator produce episodic events and semantic facts. A retriever checks eligible evidence and sends an answer to a policy that remains in control.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#6ddacf"/></marker>
@@ -12,7 +12,7 @@
     </style>
   </defs>
   <rect x="0" y="0" width="920" height="320" rx="20" fill="#101b2a"/>
-  <text class="label" x="32" y="43">ROS 2 MEMORY LAB</text>
+  <text class="label" x="32" y="43">MEM-ROS</text>
   <text class="sub" x="32" y="69">Swap memory components without replacing the policy</text>
   <g stroke="#44637a" fill="#17283b">
     <rect x="32" y="94" width="258" height="83" rx="12"/>

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Paired CPU-fixture probe, not ROS transport, a VLM, or a robot policy."""
 import argparse
-import dataclasses
 import datetime as dt
 import hashlib
 import json
@@ -25,10 +24,6 @@ BASE = 100_000_000_000
 ARMS = ("task_only", "bounded_idle")
 MODES = {"task_only": "task_only", "bounded_idle": "always_on"}
 NS_TO_MS = 1e-6
-
-
-def iso():
-    return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
 def encode(o):
@@ -82,16 +77,6 @@ def qtile(values, p):
     return sorted(values)[max(0, math.ceil(len(values) * p) - 1)]
 
 
-def answer_evidence(evidence):
-    def convert(e):
-        if dataclasses.is_dataclass(e):
-            return dataclasses.asdict(e)
-        if isinstance(e, (str, int, float, bool, dict, list, tuple)) or e is None:
-            return e
-        return str(e)
-    return [convert(e) for e in evidence]
-
-
 def run_arm(arm, trace, truth, deadline_ms):
     with tempfile.TemporaryDirectory(prefix="memory-paired-") as tmp:
         path = Path(tmp)
@@ -112,10 +97,9 @@ def run_arm(arm, trace, truth, deadline_ms):
             answer = mem.recall(Query("episode", "target", PREDICATE, cutoff["t_ns"],
                                       cutoff["seq"], deadline_ms=deadline_ms))
             # Deadline is externally scored. Even a correct late answer is a miss.
-            observed_finish_ns = time.perf_counter_ns()
-            latency_ns = observed_finish_ns - qstart[0]
+            latency_ns = time.perf_counter_ns() - qstart[0]
             qcpu_ms = round((time.process_time_ns() - qstart[1]) * NS_TO_MS, 6)
-            evidence = answer_evidence(answer.evidence)
+            evidence = list(answer.evidence)
             status = str(answer.status)
             value = answer.value
             # A correct guess without the last observed target record is not
@@ -178,7 +162,7 @@ def main(argv=None):
         p.error("require 1-256 seeds, 4-256 observations, 1-4 distinct integer deadlines (1..10000 ms)")
     a.out.mkdir(parents=True, exist_ok=False)
     rows, manifest = [], {
-        "utc_started": iso(), "scope": "local paired structured-observation fixture; no ROS/DDS, video, model, or robot",
+        "utc_started": dt.datetime.now(dt.timezone.utc).isoformat(), "scope": "local paired structured-observation fixture; no ROS/DDS, video, model, or robot",
         "command": [sys.executable, *sys.argv], "python": sys.version, "platform": platform.platform(),
         "sqlite": sqlite3.sqlite_version, "sources_sha256": source_digest(ROOT / "src"),
         "benchmark_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

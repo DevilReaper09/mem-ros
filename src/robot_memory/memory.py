@@ -16,12 +16,12 @@ from .model import (
     Window,
     WriteRequest,
     canonical,
-    digest,
     integer,
     name,
     session_id,
 )
 from .plugins import Registry, Snapshot, TOPIC_FOR
+from .storage import record_id
 
 
 class ProposalDeadline(TimeoutError):
@@ -150,9 +150,7 @@ class Memory:
                 limit=self.config.write_limit,
                 after_seq=cursor,
             )
-            if w.status == "unavailable":
-                raise RuntimeError(w.detail)
-            if w.status == "partial" and not w.samples:
+            if w.status == "unavailable" or (w.status == "partial" and not w.samples):
                 raise RuntimeError(w.detail)
             items = []
             last = cursor
@@ -232,12 +230,9 @@ class Memory:
                 raise ValueError("expiry must follow observation")
         with self._commit_lock:
             self._open()
-            through = (
-                self._log.highwater(p.session)
-                if through_seq is None
-                else integer("through_seq", through_seq)
-            )
-            if through < 0 or through > self._log.highwater(p.session):
+            high = self._log.highwater(p.session)
+            through = high if through_seq is None else integer("through_seq", through_seq)
+            if not 0 <= through <= high:
                 raise ValueError("invalid evidence prefix")
             self._validate_evidence(p, through, p.observed_ns)
             if before_commit is not None:
@@ -264,19 +259,7 @@ class Memory:
         if not isinstance(p, Proposal):
             raise TypeError("expected Proposal")
         Query(p.session, p.entity, p.predicate, p.observed_ns, 0, deadline_ms)
-        key = digest(
-            [
-                "proposal",
-                p.session,
-                p.entity,
-                p.predicate,
-                p.value,
-                p.source,
-                p.observed_ns,
-                p.evidence,
-                None,
-            ]
-        )
+        key = record_id("proposal", p)
         if deadline_ms == 0:
             raise ProposalDeadline(key)
         deadline = time.monotonic() + deadline_ms / 1000

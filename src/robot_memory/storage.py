@@ -11,8 +11,28 @@ from typing import Protocol
 from .model import Proposal, Query, Record, canonical, digest
 
 
+VERSION_SQL = "SELECT v FROM meta WHERE id=1"
+CURSOR_SQL = "SELECT coalesce(max(cursor),-1) FROM progress WHERE session=? AND writer=?"
+
+
 class RevisionConflict(RuntimeError):
     pass
+
+
+def record_id(kind, p, expiry=None):
+    return digest(
+        [
+            kind,
+            p.session,
+            p.entity,
+            p.predicate,
+            p.value,
+            p.source,
+            p.observed_ns,
+            p.evidence,
+            expiry,
+        ]
+    )
 
 
 class Store(Protocol):
@@ -69,19 +89,16 @@ class SQLiteStore:
 
     def version(self):
         with self.connection() as c:
-            return c.execute("SELECT v FROM meta WHERE id=1").fetchone()[0]
+            return c.execute(VERSION_SQL).fetchone()[0]
 
     def cursor(self, session, writer):
         with self.connection() as c:
-            return c.execute(
-                "SELECT coalesce(max(cursor),-1) FROM progress WHERE session=? AND writer=?",
-                (session, writer),
-            ).fetchone()[0]
+            return c.execute(CURSOR_SQL, (session, writer)).fetchone()[0]
 
     def snapshot(self, q: Query, writer, limit):
         with self.connection() as c:
             c.execute("BEGIN")
-            version = c.execute("SELECT v FROM meta WHERE id=1").fetchone()[0]
+            version = c.execute(VERSION_SQL).fetchone()[0]
             if q.as_of_version is not None:
                 if q.as_of_version > version:
                     raise ValueError("metadata snapshot does not exist yet")
@@ -103,29 +120,27 @@ class SQLiteStore:
                 ),
             ).fetchall()
             cursor = c.execute(
-                """SELECT coalesce(max(cursor),-1) FROM progress WHERE session=? AND writer=?
-                    AND committed<=? AND prefix<=? AND v<=?""",
+                CURSOR_SQL + " AND committed<=? AND prefix<=? AND v<=?",
                 (q.session, writer, q.as_of_ns, q.through_seq, version),
             ).fetchone()[0]
-        output = []
-        for i, k, s, e, p, v, t, src, ids, ct, cs, ver, exp in found[:limit]:
-            output.append(
-                Record(
-                    i,
-                    k,
-                    Proposal(s, e, p, json.loads(v), t, src, tuple(json.loads(ids))),
-                    ct,
-                    cs,
-                    ver,
-                    exp,
-                )
+        output = tuple(
+            Record(
+                i,
+                k,
+                Proposal(s, e, p, json.loads(v), t, src, tuple(json.loads(ids))),
+                ct,
+                cs,
+                ver,
+                exp,
             )
-        return version, cursor, tuple(output), len(found) > limit
+            for i, k, s, e, p, v, t, src, ids, ct, cs, ver, exp in found[:limit]
+        )
+        return version, cursor, output, len(found) > limit
 
     def commit(self, items, *, expected, committed_ns, committed_seq, progress=None):
         with self.connection() as c:
             c.execute("BEGIN IMMEDIATE")
-            old = c.execute("SELECT v FROM meta WHERE id=1").fetchone()[0]
+            old = c.execute(VERSION_SQL).fetchone()[0]
             if expected is not None and old != expected:
                 raise RevisionConflict("metadata snapshot advanced")
             new = old + 1
@@ -133,19 +148,7 @@ class SQLiteStore:
             ids = []
             for kind, p, expiry in items:
                 # Idempotent retry of the same semantic revision. Re-observation with new evidence is distinct.
-                key = digest(
-                    [
-                        kind,
-                        p.session,
-                        p.entity,
-                        p.predicate,
-                        p.value,
-                        p.source,
-                        p.observed_ns,
-                        p.evidence,
-                        expiry,
-                    ]
-                )
+                key = record_id(kind, p, expiry)
                 n = c.execute(
                     """INSERT OR IGNORE INTO records VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (
@@ -168,11 +171,7 @@ class SQLiteStore:
                 changed = changed or bool(n)
             if progress is not None:
                 s, w, pos = progress
-                before = c.execute(
-                    "SELECT coalesce(max(cursor),-1) FROM progress WHERE session=? AND writer=?",
-                    (s, w),
-                ).fetchone()[0]
-                if pos > before:
+                if pos > c.execute(CURSOR_SQL, (s, w)).fetchone()[0]:
                     c.execute(
                         "INSERT INTO progress VALUES(?,?,?,?,?,?)",
                         (s, w, pos, committed_ns, committed_seq, new),

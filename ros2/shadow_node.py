@@ -163,7 +163,7 @@ def main(argv=None):
         _services = [
             node.create_service(
                 Trigger,
-                "/memory_lab/recall_" + pred,
+                "/mem_ros/recall_" + pred,
                 lambda req, res, pred=pred: status(pred, req, res),
                 callback_group=query_group,
             )

@@ -119,7 +119,6 @@ def simulate(cfg, seed, deadline):
     """Closed loop only in this explicit, two-state toy. No hardware or physics model."""
     fresh(cfg.root)
     s = f"toy-{seed}"
-    history = []
     with Memory(cfg) as m:
 
         def event(seq, outcome):
@@ -130,7 +129,7 @@ def simulate(cfg, seed, deadline):
                 )
             )
             m.flush()
-            m.process(s, seq, t, during_task=False)
+            m.process(s, seq, t)
             return t
 
         t = event(1, "slip")
@@ -220,5 +219,5 @@ def main(argv=None):
                 out = run(cfg, tr, a.deadline_ms)
         print(json.dumps(out, allow_nan=False, sort_keys=True))
     except (ValueError, TypeError, KeyError, RuntimeError, OSError) as e:
-        parser.exit(2, f"memory-lab: {e}\n")
+        parser.exit(2, f"mem-ros: {e}\n")
     return 0

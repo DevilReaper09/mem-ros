@@ -1,6 +1,68 @@
-# What to reuse, and what to test
+# Related work
 
-This is an integration and evaluation project, not a new memory algorithm. ROS recording, episodic retrieval, semantic search and memory consolidation all have working precedents. The useful question is narrower: **given exactly what a policy could have known at a decision, is computing memories between tasks worth its cost compared with reading the same recording on demand?**
+mem-ros is an integration and evaluation project, not a new memory algorithm. ROS recording, episodic retrieval, semantic search and memory consolidation all have working precedents. This page maps the landscape, shows where mem-ros fits, and lists what it deliberately borrows rather than rebuilds. Star counts and activity were read from the GitHub API on 2026-11-29.
+
+## Landscape
+
+### LLM/VLM memory for robots
+
+| Project | ★ | What it does | Relation to mem-ros |
+| --- | ---: | --- | --- |
+| [NVIDIA ReMEmbR](https://github.com/NVIDIA-AI-IOT/remembr) | 364 | Captions robot video with a VLM, stores captions with time and pose in a vector DB (Milvus), and lets an LLM agent answer long-horizon spatial and temporal questions. ROS 2 via rclpy. | The best-known system in this space. It optimizes answer quality over hours of video. mem-ros instead asks whether an answer is causally valid, evidence-backed and on time, so ReMEmbR is a natural candidate retriever plugin. |
+| [eMEM](https://github.com/automatika-robotics/emem) + [EmbodiedAgents](https://github.com/automatika-robotics/embodied-agents) | 15 / 81 | A hybrid spatio-temporal memory with episodes, summaries and consolidation, exposed as a ROS 2 component with tool calls. Ships its own benchmark and ablations. | The closest overlap with the full idea. It is a deployable stack, whereas mem-ros is a test bench that holds input fixed and swaps one component at a time. |
+| [RobotMem](https://github.com/robotmem/robotmem) | 30 | A persistent experience store with hybrid text, vector and spatial search, an MCP server and a ROS recall service. | A candidate retriever or whole-system baseline. Its recall request has no as-of cutoff or deadline field, which is exactly what mem-ros adds. |
+| [Embodied-RAG](https://github.com/quanting-xie/Embodied_RAG) | 58 | A hierarchical semantic memory built from navigation experience, used for retrieval-augmented answers. | Research code for the retrieval stage only, and a candidate retriever plugin. |
+| [MemoryVLA](https://github.com/shihao1895/MemoryVLA) | 382 | Adds a perceptual-cognitive memory bank inside a vision-language-action policy for long-horizon manipulation. | Memory lives *inside* the policy. mem-ros keeps memory outside the policy, as an auditable service, so the two are complementary. |
+| [Robot Experience Memory](https://github.com/aditya89bh/robot-experience-memory) | 0 | Stores state-action-outcome episodes and suggests recovery from similar past episodes. | A close baseline for "what happened on the last similar pick?". |
+
+### Spatial and scene-graph memory
+
+| Project | ★ | What it does | Relation to mem-ros |
+| --- | ---: | --- | --- |
+| [Hydra](https://github.com/MIT-SPARK/Hydra) | 1,210 | Builds 3D scene graphs (objects, places, rooms) in real time from sensor data. | Answers *where things are in space*. A scene-graph node could be a writer output, with its source frames as evidence. |
+| [ConceptGraphs](https://github.com/concept-graphs/concept-graphs) | 999 | Open-vocabulary 3D scene graphs built from foundation-model features. | Same as Hydra: a strong upstream writer, with no notion of decision-time cutoffs. |
+| [HOV-SG](https://github.com/hovsg/HOV-SG) | 572 | Hierarchical open-vocabulary scene graphs for language-grounded navigation (RSS 2024). | Same as Hydra. |
+
+### Knowledge bases and cognitive architectures
+
+| Project | ★ | What it does | Relation to mem-ros |
+| --- | ---: | --- | --- |
+| [KnowRob](https://github.com/knowrob/knowrob) | 166 | A Prolog knowledge base for cognition-enabled robots. Its episodic memories (NEEMs) pair low-level experience data with a symbolic narrative of the episode. ([KnowRob 2.0](https://ai.uni-bremen.de/papers/beetz18knowrob.pdf), [NEEM handbook](https://ease-crc.github.io/soma/owl/1.1.0/NEEM-Handbook.pdf)) | The closest academic precedent for "events grounded in raw experience". mem-ros's `mark_interval` episodes are a lightweight, schema-free version. |
+| ArmarX memory system | — | A hierarchical working, long-term and episodic memory in KIT's ArmarX framework. ([paper, RAS 2023](https://arxiv.org/abs/2206.02241)) | Shows the same separation of raw and derived memory at full-robot scale. |
+
+### Recording and storage infrastructure
+
+| Project | ★ | What it does | Relation to mem-ros |
+| --- | ---: | --- | --- |
+| [rosbag2](https://github.com/ros2/rosbag2) | 449 | Standard ROS 2 recording and playback with file splitting. | Used as is. mem-ros adds sessions, sequence cutoffs and evidence references on top. |
+| [MCAP](https://github.com/foxglove/mcap) | 1,159 | An indexed, serialization-agnostic log container. | An optional evidence format. |
+| [mongodb_store](https://github.com/strands-project/mongodb_store) | 48 | Stores ROS messages in MongoDB for long-term autonomy (STRANDS project). | A precedent for logging-as-memory. It has no causal query contract. |
+
+### General agent memory and benchmarks
+
+| Project | ★ | What it does | Relation to mem-ros |
+| --- | ---: | --- | --- |
+| [mem0](https://github.com/mem0ai/mem0) | 69,632 | A memory layer for LLM chat agents: extract, store and retrieve user facts. | Popular, but chat-oriented. It has no sensor time, evidence provenance or deadlines. |
+| [EmbodiedMemory-Bench](https://github.com/ZJU-OmniAI/EmbodiedMemoryBench) | — | 2,554 episodes across four memory challenges (passive observation, dynamic tracking, interaction failure and more). Apache-2.0. | A source of scenarios beyond the pick fixture. |
+| [MeMoREval](https://arxiv.org/abs/2610.12561) | — | 53 simulated tasks testing *which modality* an embodied agent should remember. | The kind of question mem-ros's swappable writers make cheap to run. |
+
+## Where mem-ros fits
+
+Most projects above compete on **what** to remember and **how well** to retrieve it. mem-ros is about **whether an answer can be trusted at the moment a robot acts**:
+
+| Property | mem-ros | Typical in the landscape |
+| --- | --- | --- |
+| Causal cutoff (`as_of_ns` + `through_seq`) so later input cannot leak into a past decision | ✔ | Rare. Queries usually see the whole store |
+| Every answer cites raw evidence that is re-verified against checksums | ✔ | Usually a similarity score or caption, without a verified link to raw bytes |
+| Hard caller deadline with explicit `timeout`, `unknown`, `stale` and `conflict` | ✔ | Usually best-effort latency, and a top-k result is always returned |
+| A model may only propose; proposals never become facts | ✔ | LLM-written memories are usually authoritative |
+| The same history replayed against swapped components (A/B harness) | ✔ | Each system benchmarks itself end to end |
+| Semantic or vector search, images, 3D/spatial memory | ✘ | ✔ in ReMEmbR, eMEM, Hydra and ConceptGraphs |
+| Scale (months of data, multi-robot) | ✘, single host | Varies |
+
+**Takeaway.** mem-ros is meant to sit *around* systems like ReMEmbR or eMEM as the contract and evaluation layer, not to replace them. The natural next step is a ReMEmbR- or eMEM-backed retriever plugin evaluated under the same cutoffs and deadlines, and a scene-graph writer (Hydra or ConceptGraphs) that turns detections into evidence-backed `last_location` events.
+
+## Detailed baselines
 
 | System | What its authors already provide | Where it fits here |
 |---|---|---|

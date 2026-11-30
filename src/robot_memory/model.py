@@ -144,10 +144,7 @@ class Query:
     through_seq: int
     deadline_ms: float = 100
     task: str | None = None
-    as_of_version: int | None = (
-        None  # pins the metadata snapshot when replaying tied commits
-    )
-
+    as_of_version: int | None = None  # pins the metadata snapshot when replaying tied commits
     as_of_seal: int | None = None  # session-scoped sealed-segment generation
 
     def __post_init__(self):

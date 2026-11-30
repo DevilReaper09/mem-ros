@@ -39,9 +39,7 @@ class Consolidator(Protocol):
 
 @dataclass(frozen=True)
 class Snapshot:
-    records: tuple[
-        Record, ...
-    ]  # only for requested entity/predicate and causal cutoffs
+    records: tuple[Record, ...]  # only for requested entity/predicate and causal cutoffs
     version: int
     seal_version: int
     indexed: bool  # committed writer covered eligible ingress prefix

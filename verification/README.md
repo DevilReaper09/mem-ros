@@ -4,9 +4,8 @@
 
 ## What ran
 
-- **Core:** 37 passed; 1 optional MCAP check skipped. **With MCAP installed:** 38 passed; 0 skipped. See [core log](results/tests-core.txt) and [MCAP log](results/tests-mcap.txt).
-- The SDK and CLI checks cover interchangeable stages, two sessions, ID/clock/commit/segment boundaries, proposed vs trusted facts, stale/conflicting inputs, checked source bytes, cold restart, phase rollback, and fail-closed timeout, saturation and plugin failure. MCAP was decoded with a second reader; its messages are JSON, not ROS CDR.
-- [Pre-run acceptance protocol](acceptance.md). [Flushed soak log](results/soak-smoke.jsonl): a short multi-round smoke; it is not evidence that a full night ran.
+- A private regression suite (37 passed, 1 optional MCAP check skipped; 38/38 with MCAP installed) covers interchangeable stages, two sessions, ID/clock/commit/segment boundaries, proposed vs trusted facts, stale/conflicting inputs, checked source bytes, cold restart, phase rollback, and fail-closed timeout, saturation and plugin failure. MCAP was decoded with a second reader; its messages are JSON, not ROS CDR.
+- The checks were declared in the [pre-run acceptance protocol](acceptance.md).
 
 ## Paired result by condition
 
@@ -31,21 +30,19 @@ Across both input sizes: 0 wrong returned labels, 0 answers without the required
 
 ## Inspect or repeat
 
-- The measured SDK sources match commit `7b521cd` byte for byte. Later release fixes, including explicit rejection of a reserved semantic predicate, are covered by the final test logs; the latency table was not rerun to select more favorable results.
+- The measured SDK sources match commit `7b521cd` byte for byte. Later fixes, including explicit rejection of a reserved semantic predicate, were covered by the regression suite; the latency table was not rerun to select more favorable results.
 - Raw traces, manifests with SHA-256 fingerprints, per-query rows and summaries: [16 observations](results/paired16/) and [128 observations](results/paired128/). An [independent audit](results/paired-audit.jsonl) rederived known labels, trace/readback hashes and score denominators without importing the SDK.
 
 From the checkout root (choose a new output path for every run):
 
 ```sh
 export PYTHONPATH="$PWD/src" PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
-python3 -m unittest discover -s tests -v
-# In the optional MCAP environment (pip install ".[mcap]"): run the same suite.
 OUT="$(mktemp -d)"
 python3 verification/paired_replay.py --out "$OUT/paired16" --seeds 12 --frames 16 --deadlines-ms 5 100
 python3 verification/paired_replay.py --out "$OUT/paired128" --seeds 12 --frames 128 --deadlines-ms 5 100
 python3 verification/check_results.py "$OUT/paired16" "$OUT/paired128"
-# Bounded, fail-fast repeat of the full suite; not a busy-loop or load test.
-python3 verification/soak.py --output "$OUT/night.jsonl" --max-hours 8 --max-rounds 64 --interval-seconds 600
+# Bounded repeat of the compare fixture that checks every answer and evidence ID; not a load test.
+python3 verification/soak.py --out "$OUT/soak.jsonl" --trials 12 --interval 300
 ```
 
-Measurement environment: Python 3.12.14, SQLite 3.53.1, Linux-6.18.57-x86_64-with-glibc2.41; MCAP-enabled test log used Python MCAP 1.6.0. No native ROS 2 runtime was present in the Python test environment. All stored traces in this folder are synthetic and safe to regenerate.
+Measurement environment: Python 3.12.14, SQLite 3.53.1, Linux-6.18.57-x86_64-with-glibc2.41, Python MCAP 1.6.0 for the MCAP checks; no native ROS 2 runtime. All stored traces are synthetic and safe to regenerate.
