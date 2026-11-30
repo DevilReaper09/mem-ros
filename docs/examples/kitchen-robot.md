@@ -44,4 +44,4 @@ sqlite3 kitchen-run/metadata.sqlite3 .tables
 
 - Change the scripted `robot.sense(...)` calls in `run.py` to model a different task.
 - Use `Config(..., mode="task_only")` to compare on-demand decoding with pre-indexing.
-- Plug in your own retriever: see [custom_retriever.py](../../examples/custom_retriever.py) and the [usage guide](../usage_guide.md#plugins).
+- Plug in your own retriever: see [custom_retriever.py](../../examples/custom_retriever.py) and [Building your own memory algorithm](../building-plugins.md).

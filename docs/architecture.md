@@ -21,7 +21,7 @@ policy / VLM ──► SDK ──► Memory orchestrator    │
 
 ### Invoke it in a policy
 
-From the repository root, try the [install steps](../README.md#quick-start) first. This minimal example creates its own temporary store and does not require ROS:
+From the repository root, try [Getting started](getting-started.md) first. This minimal example creates its own temporary store and does not require ROS:
 
 ```python
 from tempfile import TemporaryDirectory

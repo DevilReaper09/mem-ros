@@ -11,7 +11,7 @@ Write the memory algorithm. mem-ros handles recording, evidence, deadlines and t
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[**Quick start**](#quick-start) · [**Build your own**](#build-your-own-memory) · [**Simulation**](#simulation) · [**Examples**](#examples) · [**Docs**](docs/usage_guide.md) · [**Related work**](docs/prior-art.md)
+[**Quick start**](#quick-start) · [**Getting started**](docs/getting-started.md) · [**Build your own**](docs/building-plugins.md) · [**ROS 2**](docs/ros2.md) · [**API reference**](docs/usage_guide.md) · [**All docs**](docs/README.md)
 
 <img src="docs/assets/house-sim.svg" width="820" alt="House simulation: a robot patrols rooms while a person moves objects; three memory algorithms answer fetch requests with cited evidence.">
 
@@ -25,7 +25,7 @@ Robots and embodied AI agents forget. Ask one to fetch the keys, and without mem
 
 mem-ros is the layer between a robot's sensors and its decision-making. It turns sensor history into answers the robot can safely act on, and lets you plug in and compare your own memory algorithms.
 
-> **Result:** in the [house simulation](#simulation), a robot using mem-ros finds a moved object on the first try **3× as often** as one without memory (**68% vs 22%**), and searches **31% fewer rooms**. Reproduce it in 2 seconds with `python examples/house_sim/sim.py`.
+> **Result:** in the [house simulation](docs/examples/house-sim.md), a robot using mem-ros finds a moved object on the first try **3× as often** as one without memory (**68% vs 22%**), and searches **31% fewer rooms**. Reproduce it in 2 seconds with `python examples/house_sim/sim.py`.
 
 **What you can build with it**
 
@@ -48,147 +48,32 @@ mem-ros is the layer between a robot's sensors and its decision-making. It turns
   <img src="docs/assets/memory-flow.svg" width="820" alt="mem-ros architecture: capture observations, write and consolidate memory, store events and facts, then retrieve evidence for the policy.">
 </p>
 
-## Contents
-
-| | Section | What you'll find |
-| --- | --- | --- |
-| 1 | [Quick start](#quick-start) | Install and run your first memory query in about a minute |
-| 2 | [Build your own memory](#build-your-own-memory) | Write a memory algorithm as a plugin and run it on ROS 2 |
-| 3 | [Simulation](#simulation) | How much memory helps a robot, measured on the same history |
-| 4 | [Examples](#examples) | Runnable examples and what each one demonstrates |
-| 5 | [Documentation](#documentation) | API reference, architecture and related work, all in [`docs/`](docs/) |
-| 6 | [Roadmap](#roadmap) | What's done, what's next and current limits |
-| 7 | [Citation](#citation) · [License](#license) | How to cite mem-ros; MIT license |
-
 ## Quick start
-
-You need Python 3.10+ on macOS or Linux. You don't need ROS, a GPU or a model for this part.
 
 ```sh
 git clone https://github.com/DevilReaper09/mem-ros.git && cd mem-ros
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e .                        # add MCAP support with: pip install -e ".[mcap]"
-
-python examples/kitchen_robot/run.py    # guided walkthrough, about 1 second
+python3 -m venv .venv && source .venv/bin/activate && pip install -e .
+python examples/house_sim/sim.py        # compare memory algorithms (~2 s)
+python examples/kitchen_robot/run.py    # see every kind of answer (~1 s)
 ```
 
-Use memory from your own code:
-
-```python
-from robot_memory import Config, Memory, Query, SensorSample
-
-with Memory(Config(root="run")) as memory:
-    memory.capture(SensorSample("run-1", seq=1, t_ns=100, topic="/pick/outcome",
-                                payload={"entity": "mug", "outcome": "slip"}))
-    memory.flush()                     # seal raw evidence
-    memory.process("run-1", 1, 101)    # run the writer
-    answer = memory.recall(Query("run-1", "mug", "last_outcome",
-                                 as_of_ns=101, through_seq=1, deadline_ms=50))
-
-print(answer.status, answer.value, answer.evidence)   # ok slip ('run-1:1',)
-```
-
-## Build your own memory
-
-A memory algorithm is a class with one method. Here is a complete custom retriever:
-
-```python
-from robot_memory import Answer, Config, Memory, Registry
-
-class LatestOnly:
-    """Answer with the most recent matching event; abstain otherwise."""
-    def retrieve(self, query, snapshot):
-        events = [r for r in snapshot.records if r.kind == "event"]
-        if snapshot.truncated or not events:
-            return Answer("unknown", origin="latest")
-        p = max(events, key=lambda r: r.proposal.observed_ns).proposal
-        return Answer("ok", p.value, p.evidence, origin="latest")
-
-registry = Registry().register("retriever", "latest", LatestOnly)
-memory = Memory(Config("run", retriever="latest"), registry)
-```
-
-| Plugin | Implement | Built-in options |
-| --- | --- | --- |
-| **Writer** | `write(sample) -> proposals` | `pick_events`, `off` |
-| **Retriever** | `retrieve(query, snapshot) -> Answer` | `evidence`, `index_only`, `off` |
-| **Consolidator** | `consolidate(query, records) -> proposals` | `slip_count`, `off` |
-| **Store** | `version`, `cursor`, `snapshot`, `commit`, `close` | `sqlite`, `volatile` |
-
-Then run the same plugin on a ROS 2 robot:
-
-```sh
-source /opt/ros/jazzy/setup.bash
-export PYTHONPATH="$PWD/src:$PWD/examples"
-python ros2/shadow_node.py --root run --config examples/custom_retriever.json \
-    --plugins custom_retriever:registry
-ros2 service call /mem_ros/recall_last_outcome std_srvs/srv/Trigger
-```
-
-The [usage guide](docs/usage_guide.md) covers every interface, config option, CLI command and ROS 2 flag.
-
-## Simulation
-
-The [house simulation](docs/examples/house-sim.md) shows what memory buys a robot. A robot patrols five rooms and sees only the room it's in. A person moves objects while it isn't looking, and every few seconds someone asks it to fetch something. The identical sensor history is replayed through each memory algorithm:
-
-| Memory algorithm (seed 0, 200 fetch requests) | Avg rooms searched | Found on first try |
-| --- | ---: | ---: |
-| No memory | 2.89 | 22% |
-| **Last seen**, built-in retriever | **2.00** | **68%** |
-| Most frequent, custom plugin | 2.75 | 29% |
-
-```sh
-python examples/house_sim/sim.py    # about 2 seconds, prints this table
-```
-
-Add your own retriever to the simulation and it shows up in the table. That's the development loop mem-ros is built for.
-
-## Examples
-
-| Example | What it shows | Run |
-| --- | --- | --- |
-| [House simulation](docs/examples/house-sim.md) | A robot finding objects that people move; compares three memory algorithms on the same history and renders the animation above | `python examples/house_sim/sim.py` |
-| [Kitchen robot](docs/examples/kitchen-robot.md) | Eight scenarios: grasp slips, an object moved by a person, a wrong VLM guess, expiring facts, unknowns and timeouts | `python examples/kitchen_robot/run.py` |
-| [Custom retriever](examples/custom_retriever.py) | Registering your own algorithm and loading it into the ROS 2 node | `python examples/custom_retriever.py` |
-| Pick replay | A seeded failed-pick trace replayed through memory | `mem-ros demo --root /tmp/pick` |
-| Mode comparison | The same trace with on-demand vs pre-indexed memory | `mem-ros compare --root /tmp/cmp` |
+You need Python 3.10+ on macOS or Linux. It has no dependencies and doesn't need ROS, a GPU or a model.
 
 ## Documentation
 
-All documentation lives in [`docs/`](docs/), and the [documentation index](docs/README.md) lists every page.
+Read in this order, or jump to what you need. Everything is in [`docs/`](docs/).
 
-| Document | Contents |
-| --- | --- |
-| [Usage guide](docs/usage_guide.md) | Python API, plugin interfaces, configuration, CLI, ROS 2 node |
-| [Architecture](docs/architecture.md) | Data path, time model, evidence and consistency contracts |
-| [Related work](docs/prior-art.md) | Comparison with ReMEmbR, eMEM, RobotMem, Hydra, KnowRob and others |
-| [House simulation guide](docs/examples/house-sim.md) | The simulated world, full results, adding your own algorithm |
-| [Kitchen robot guide](docs/examples/kitchen-robot.md) | The eight scenarios and how to inspect a saved run |
-
-<details>
-<summary><b>Repository layout</b></summary>
-
-```text
-src/robot_memory/   SDK: Memory, Query/Answer contracts, plugins, SQLite store, evidence log, CLI
-examples/           runnable code: house simulation, kitchen robot, custom retriever, sample configs
-ros2/               ROS 2 Jazzy node (topics in, recall services out) and rosbag2 sensor recorder
-docs/               all documentation: usage guide, architecture, related work, example guides
-```
-
-</details>
-
-## Roadmap
-
-- [x] Pluggable writer, retriever, consolidator and store interfaces
-- [x] Checksummed JSONL and MCAP evidence log with causal, deadline-bounded recall
-- [x] ROS 2 Jazzy node with custom plugin loading
-- [ ] colcon/ament package with typed `.msg`/`.srv` interfaces, launch file and ROS parameters
-- [ ] Generic topic ingestion (images, point clouds) with QoS allowlists
-- [ ] Reference plugins backed by vector search and scene graphs (for example ReMEmbR- or Hydra-style)
-- [ ] Disk-backed range index for multi-month recordings
-- [ ] Process isolation for model-backed plugins
-
-**Current limits.** The ROS 2 node ingests JSON pick and location messages over `std_msgs/String` and serves `last_outcome` and `last_location` through `std_srvs/Trigger`. Live cameras, VLM inference, physical manipulation and long-term retention have not been verified yet.
+| | Guide | Read it to… |
+| --- | --- | --- |
+| 1 | [Getting started](docs/getting-started.md) | Install, run the examples and make your first memory query |
+| 2 | [House simulation](docs/examples/house-sim.md) | See how much memory helps a robot, and how to compare algorithms |
+| 3 | [Kitchen robot](docs/examples/kitchen-robot.md) | Walk through every kind of answer: evidence, `unknown`, `stale`, `timeout` |
+| 4 | [Building your own memory algorithm](docs/building-plugins.md) | Write, register, compare and deploy your own plugins |
+| 5 | [ROS 2 integration](docs/ros2.md) | Run mem-ros on a ROS 2 robot with your plugins |
+| 6 | [Usage guide (API reference)](docs/usage_guide.md) | Look up any class, method, status, config option or CLI flag |
+| 7 | [Architecture](docs/architecture.md) | Understand the design: data path, time model and guarantees |
+| 8 | [Related work](docs/prior-art.md) | See how mem-ros compares with ReMEmbR, eMEM, Hydra, KnowRob and others |
+| 9 | [Roadmap](docs/roadmap.md) | See what's done, what's next and the current limits |
 
 ## Citation
 

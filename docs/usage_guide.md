@@ -1,6 +1,6 @@
-# mem-ros usage guide
+# mem-ros usage guide (API reference)
 
-mem-ros is a ROS 2 SDK for building your own robot memory. This is the reference for its Python API (`robot_memory`), plugin interfaces, configuration, the `mem-ros` CLI and the ROS 2 node. For the design rationale, see [architecture.md](architecture.md).
+This is the reference for the Python API (`robot_memory`), plugin interfaces, configuration and the `mem-ros` CLI. It's meant for looking things up. If you're new, start with [Getting started](getting-started.md), then [Building your own memory algorithm](building-plugins.md). ROS 2 is covered in [ROS 2 integration](ros2.md).
 
 - [Core workflow](#core-workflow)
 - [Data types](#data-types)
@@ -10,7 +10,6 @@ mem-ros is a ROS 2 SDK for building your own robot memory. This is the reference
 - [Configuration](#configuration)
 - [Plugins](#plugins)
 - [CLI](#cli)
-- [ROS 2 integration](#ros-2-integration)
 - [On-disk layout](#on-disk-layout)
 
 ## Core workflow
@@ -181,22 +180,7 @@ Before an `ok`, `stale` or `conflict` answer is returned, every cited evidence I
 
 ## Plugins
 
-Plugins are plain Python classes registered by name. Registering one is a trusted-developer action.
-
-```python
-from robot_memory import Answer, Config, Memory, Registry
-
-class LatestOnly:
-    def retrieve(self, query, snapshot):
-        events = [r for r in snapshot.records if r.kind == "event"]
-        if snapshot.truncated or not events:
-            return Answer("unknown", origin="latest")
-        p = max(events, key=lambda r: r.proposal.observed_ns).proposal
-        return Answer("ok", p.value, p.evidence, "latest")
-
-registry = Registry().register("retriever", "latest", LatestOnly)
-memory = Memory(Config("run", retriever="latest"), registry)
-```
+Plugins are plain Python classes registered by name. Registering one is a trusted-developer action. For a step-by-step walkthrough, see [Building your own memory algorithm](building-plugins.md).
 
 | Kind | Protocol | Built-ins |
 | --- | --- | --- |
@@ -242,41 +226,6 @@ After `pip install -e .`, run `mem-ros <command>`, or use `python -m robot_memor
 | `--mode always_on\|task_only` | all except `compare` | from config |
 | `--seed N` | `demo`, `compare`, `simulate` | `7` |
 | `--condition moved\|no_change` | `demo`, `compare` | `moved` |
-
-## ROS 2 integration
-
-These steps need a sourced ROS 2 Jazzy environment. The core library does not import ROS, so you can develop and test plugins without it.
-
-**Shadow node.** [ros2/shadow_node.py](../ros2/shadow_node.py) subscribes to `/pick/outcome` and `/object/location` (`std_msgs/String` carrying the JSON payloads above) and serves read-only `std_srvs/Trigger` services:
-
-```sh
-python ros2/shadow_node.py --root /tmp/mem-ros-shadow --entity cup
-ros2 topic pub --once /object/location std_msgs/String '{data: "{\"entity\": \"cup\", \"location\": \"shelf\"}"}'
-ros2 service call /mem_ros/recall_last_location std_srvs/srv/Trigger
-```
-
-**Your own plugins in ROS 2.** Point the node at a config file and at a function that returns your `Registry`:
-
-```sh
-export PYTHONPATH="$PWD/src:$PWD/examples"
-python ros2/shadow_node.py --root /tmp/mem-ros-shadow \
-    --config examples/custom_retriever.json --plugins custom_retriever:registry
-```
-
-| Flag | Default | Description |
-| --- | --- | --- |
-| `--root DIR` | required | Store directory |
-| `--config FILE` | built-in defaults | `robot-memory.config.v1` JSON. Its `topics` must include `/pick/outcome` and `/object/location` |
-| `--plugins module:function` | none | Imported at startup. The function must return a `robot_memory.Registry` |
-| `--entity NAME` | `cup` | Entity answered by the recall services |
-| `--mode`, `--format` | from config | Override `mode` or `evidence_format` |
-| `--session ID` | random | Unique per recording or clock epoch |
-| `--queue-cap N` | `64` | Ingest queue bound |
-| `--deadline-ms N` | `100` | Recall deadline for service calls |
-
-The node never publishes robot commands.
-
-**Raw sensor recording.** [ros2/record_sensors.sh](../ros2/record_sensors.sh) runs `ros2 bag record` to MCAP for full-fidelity camera and joint data alongside the SDK's JSON evidence. Adjust the topic list for your robot.
 
 ## On-disk layout
 
