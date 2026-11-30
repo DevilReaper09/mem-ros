@@ -1,8 +1,8 @@
-# House simulation
+# Example: house simulation
 
 Does memory help a robot find things, and which memory algorithm helps most? This example answers that with a small simulation that runs on any laptop in about 2 seconds, with no ROS, GPU or extra dependencies.
 
-<p align="center"><img src="../../docs/assets/house-sim.svg" width="820" alt="Animated house simulation: the robot patrols rooms, a person moves objects, and three memory algorithms answer fetch requests."></p>
+<p align="center"><img src="../assets/house-sim.svg" width="820" alt="Animated house simulation: the robot patrols rooms, a person moves objects, and three memory algorithms answer fetch requests."></p>
 
 ```sh
 python examples/house_sim/sim.py                                   # compare algorithms
@@ -34,7 +34,7 @@ Last-seen memory still fails when the person moved the object after the robot la
 
 ## Try your own algorithm
 
-`MostFrequent` in [sim.py](sim.py) is a complete retriever in a few lines. To try your own:
+`MostFrequent` in [sim.py](../../examples/house_sim/sim.py) is a complete retriever in a few lines. To try your own:
 
 1. Write a class with a `retrieve(query, snapshot)` method.
 2. Register it next to `most_frequent` in `evaluate()`.

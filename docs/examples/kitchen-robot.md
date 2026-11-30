@@ -1,8 +1,8 @@
-# Kitchen robot example
+# Example: kitchen robot
 
 This example simulates a home robot tidying a kitchen, in one Python file. It runs on any laptop in about a second, with no ROS, GPU or model.
 
-<p align="center"><img src="../../docs/assets/kitchen-demo.svg" width="820" alt="Kitchen robot example output: memory answers with cited evidence, unknowns and timeouts."></p>
+<p align="center"><img src="../assets/kitchen-demo.svg" width="820" alt="Kitchen robot example output: memory answers with cited evidence, unknowns and timeouts."></p>
 
 ```sh
 pip install -e .                              # from the repo root, once
@@ -44,4 +44,4 @@ sqlite3 kitchen-run/metadata.sqlite3 .tables
 
 - Change the scripted `robot.sense(...)` calls in `run.py` to model a different task.
 - Use `Config(..., mode="task_only")` to compare on-demand decoding with pre-indexing.
-- Plug in your own retriever: see [custom_retriever.py](../custom_retriever.py) and the [usage guide](../../docs/usage_guide.md#plugins).
+- Plug in your own retriever: see [custom_retriever.py](../../examples/custom_retriever.py) and the [usage guide](../usage_guide.md#plugins).

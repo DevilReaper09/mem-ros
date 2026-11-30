@@ -48,6 +48,18 @@ mem-ros is the layer between a robot's sensors and its decision-making. It turns
   <img src="docs/assets/memory-flow.svg" width="820" alt="mem-ros architecture: capture observations, write and consolidate memory, store events and facts, then retrieve evidence for the policy.">
 </p>
 
+## Contents
+
+| | Section | What you'll find |
+| --- | --- | --- |
+| 1 | [Quick start](#quick-start) | Install and run your first memory query in about a minute |
+| 2 | [Build your own memory](#build-your-own-memory) | Write a memory algorithm as a plugin and run it on ROS 2 |
+| 3 | [Simulation](#simulation) | How much memory helps a robot, measured on the same history |
+| 4 | [Examples](#examples) | Runnable examples and what each one demonstrates |
+| 5 | [Documentation](#documentation) | API reference, architecture and related work, all in [`docs/`](docs/) |
+| 6 | [Roadmap](#roadmap) | What's done, what's next and current limits |
+| 7 | [Citation](#citation) · [License](#license) | How to cite mem-ros; MIT license |
+
 ## Quick start
 
 You need Python 3.10+ on macOS or Linux. You don't need ROS, a GPU or a model for this part.
@@ -117,7 +129,7 @@ The [usage guide](docs/usage_guide.md) covers every interface, config option, CL
 
 ## Simulation
 
-The [house simulation](examples/house_sim/) shows what memory buys a robot. A robot patrols five rooms and sees only the room it's in. A person moves objects while it isn't looking, and every few seconds someone asks it to fetch something. The identical sensor history is replayed through each memory algorithm:
+The [house simulation](docs/examples/house-sim.md) shows what memory buys a robot. A robot patrols five rooms and sees only the room it's in. A person moves objects while it isn't looking, and every few seconds someone asks it to fetch something. The identical sensor history is replayed through each memory algorithm:
 
 | Memory algorithm (seed 0, 200 fetch requests) | Avg rooms searched | Found on first try |
 | --- | ---: | ---: |
@@ -135,28 +147,32 @@ Add your own retriever to the simulation and it shows up in the table. That's th
 
 | Example | What it shows | Run |
 | --- | --- | --- |
-| [House simulation](examples/house_sim/) | A robot finding objects that people move; compares three memory algorithms on the same history and renders the animation above | `python examples/house_sim/sim.py` |
-| [Kitchen robot](examples/kitchen_robot/) | Eight scenarios: grasp slips, an object moved by a person, a wrong VLM guess, expiring facts, unknowns and timeouts | `python examples/kitchen_robot/run.py` |
+| [House simulation](docs/examples/house-sim.md) | A robot finding objects that people move; compares three memory algorithms on the same history and renders the animation above | `python examples/house_sim/sim.py` |
+| [Kitchen robot](docs/examples/kitchen-robot.md) | Eight scenarios: grasp slips, an object moved by a person, a wrong VLM guess, expiring facts, unknowns and timeouts | `python examples/kitchen_robot/run.py` |
 | [Custom retriever](examples/custom_retriever.py) | Registering your own algorithm and loading it into the ROS 2 node | `python examples/custom_retriever.py` |
 | Pick replay | A seeded failed-pick trace replayed through memory | `mem-ros demo --root /tmp/pick` |
 | Mode comparison | The same trace with on-demand vs pre-indexed memory | `mem-ros compare --root /tmp/cmp` |
 
 ## Documentation
 
-| | |
+All documentation lives in [`docs/`](docs/), and the [documentation index](docs/README.md) lists every page.
+
+| Document | Contents |
 | --- | --- |
 | [Usage guide](docs/usage_guide.md) | Python API, plugin interfaces, configuration, CLI, ROS 2 node |
 | [Architecture](docs/architecture.md) | Data path, time model, evidence and consistency contracts |
 | [Related work](docs/prior-art.md) | Comparison with ReMEmbR, eMEM, RobotMem, Hydra, KnowRob and others |
+| [House simulation guide](docs/examples/house-sim.md) | The simulated world, full results, adding your own algorithm |
+| [Kitchen robot guide](docs/examples/kitchen-robot.md) | The eight scenarios and how to inspect a saved run |
 
 <details>
 <summary><b>Repository layout</b></summary>
 
 ```text
 src/robot_memory/   SDK: Memory, Query/Answer contracts, plugins, SQLite store, evidence log, CLI
-examples/           house simulation, kitchen robot walkthrough, custom retriever, sample configs
+examples/           runnable code: house simulation, kitchen robot, custom retriever, sample configs
 ros2/               ROS 2 Jazzy node (topics in, recall services out) and rosbag2 sensor recorder
-docs/               usage guide, architecture, related work
+docs/               all documentation: usage guide, architecture, related work, example guides
 ```
 
 </details>
