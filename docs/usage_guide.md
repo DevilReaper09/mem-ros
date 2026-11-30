@@ -243,8 +243,6 @@ After `pip install -e .`, run `mem-ros <command>`, or use `python -m robot_memor
 | `--seed N` | `demo`, `compare`, `simulate` | `7` |
 | `--condition moved\|no_change` | `demo`, `compare` | `moved` |
 
-Benchmark harnesses (paired replay, CPU-pressure runs, repeatability soak) live in [verification/](../verification/README.md).
-
 ## ROS 2 integration
 
 These steps need a sourced ROS 2 Jazzy environment. The core library does not import ROS, so you can develop and test plugins without it.
@@ -279,8 +277,6 @@ python ros2/shadow_node.py --root /tmp/mem-ros-shadow \
 The node never publishes robot commands.
 
 **Raw sensor recording.** [ros2/record_sensors.sh](../ros2/record_sensors.sh) runs `ros2 bag record` to MCAP for full-fidelity camera and joint data alongside the SDK's JSON evidence. Adjust the topic list for your robot.
-
-The end-to-end native test is described in [verification/native-jazzy.md](../verification/native-jazzy.md).
 
 ## On-disk layout
 

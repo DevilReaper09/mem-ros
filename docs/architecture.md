@@ -21,7 +21,7 @@ policy / VLM ──► SDK ──► Memory orchestrator    │
 
 ### Invoke it in a policy
 
-From the repository root, try the [install steps](../README.md#install-and-run) first. This minimal example creates its own temporary store and does not require ROS:
+From the repository root, try the [install steps](../README.md#quick-start) first. This minimal example creates its own temporary store and does not require ROS:
 
 ```python
 from tempfile import TemporaryDirectory
@@ -73,7 +73,7 @@ If the policy asked after message 15, message 16 is ineligible for prefix 15 eve
 
 ### What remains a deployment requirement
 
-The [acceptance checks](../verification/acceptance.md) define the tests. `capture` never calls the writer: `process` is an explicit, bounded work tick; `always_on` permits ticks between tasks without starting an autonomous daemon. The fixed replay (`compare`) changes **when** work happens, not who gets the recording. Inspect on-time correct answers **and** CPU, latency, bytes and unknowns. The separate `simulate` command does feed the action back: in its authored two-state world a careful retry leads to `held` and an observation fallback to `awaiting_observation`. That verifies wiring, not real manipulation success.
+`capture` never calls the writer: `process` is an explicit, bounded work tick; `always_on` permits ticks between tasks without starting an autonomous daemon. The fixed replay (`compare`) changes **when** work happens, not who gets the recording. Inspect on-time correct answers **and** CPU, latency, bytes and unknowns. The separate `simulate` command does feed the action back: in its authored two-state world a careful retry leads to `held` and an observation fallback to `awaiting_observation`. That verifies wiring, not real manipulation success.
 
 Three gates separate the fixture from long-running robot use:
 

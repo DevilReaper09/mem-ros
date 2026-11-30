@@ -11,9 +11,9 @@ Write the memory algorithm. mem-ros handles recording, evidence, deadlines and t
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[**Quick start**](#quick-start) · [**Build your own**](#build-your-own-memory) · [**Examples**](#examples) · [**Docs**](docs/usage_guide.md) · [**Results**](#results) · [**Related work**](docs/prior-art.md)
+[**Quick start**](#quick-start) · [**Build your own**](#build-your-own-memory) · [**Simulation**](#simulation) · [**Examples**](#examples) · [**Docs**](docs/usage_guide.md) · [**Related work**](docs/prior-art.md)
 
-<img src="docs/assets/kitchen-demo.svg" width="820" alt="Kitchen robot example: memory answers each question with cited sensor evidence, and returns unknown or timeout instead of guessing.">
+<img src="docs/assets/house-sim.svg" width="820" alt="House simulation: a robot patrols rooms while a person moves objects; three memory algorithms answer fetch requests with cited evidence.">
 
 </div>
 
@@ -100,36 +100,31 @@ ros2 service call /mem_ros/recall_last_outcome std_srvs/srv/Trigger
 
 The [usage guide](docs/usage_guide.md) covers every interface, config option, CLI command and ROS 2 flag.
 
+## Simulation
+
+The [house simulation](examples/house_sim/) shows what memory buys a robot. A robot patrols five rooms and sees only the room it's in. A person moves objects while it isn't looking, and every few seconds someone asks it to fetch something. The identical sensor history is replayed through each memory algorithm:
+
+| Memory algorithm (seed 0, 200 fetch requests) | Avg rooms searched | Found on first try |
+| --- | ---: | ---: |
+| No memory | 2.89 | 22% |
+| **Last seen**, built-in retriever | **2.00** | **68%** |
+| Most frequent, custom plugin | 2.75 | 29% |
+
+```sh
+python examples/house_sim/sim.py    # about 2 seconds, prints this table
+```
+
+Add your own retriever to the simulation and it shows up in the table. That's the development loop mem-ros is built for.
+
 ## Examples
 
 | Example | What it shows | Run |
 | --- | --- | --- |
+| [House simulation](examples/house_sim/) | A robot finding objects that people move; compares three memory algorithms on the same history and renders the animation above | `python examples/house_sim/sim.py` |
 | [Kitchen robot](examples/kitchen_robot/) | Eight scenarios: grasp slips, an object moved by a person, a wrong VLM guess, expiring facts, unknowns and timeouts | `python examples/kitchen_robot/run.py` |
 | [Custom retriever](examples/custom_retriever.py) | Registering your own algorithm and loading it into the ROS 2 node | `python examples/custom_retriever.py` |
 | Pick replay | A seeded failed-pick trace replayed through memory | `mem-ros demo --root /tmp/pick` |
 | Mode comparison | The same trace with on-demand vs pre-indexed memory | `mem-ros compare --root /tmp/cmp` |
-
-## Results
-
-**Native ROS 2 Jazzy → rosbag2 MCAP → recall.** A ROS 2 publisher reported a cup on the shelf and then in the drawer, and rosbag2 split the stream across two MCAP files.
-
-| When we asked | What mem-ros returned |
-| --- | --- |
-| While the second bag file was still open | **Shelf**, citing observation `2` in the first file |
-| After both files were finalized | **Drawer**, citing observation `4`, in both memory modes |
-| Full recording readback | **1, 2, 3, 4**, each recovered exactly once |
-
-**On-demand vs pre-indexed memory.** The history, question, evidence cutoff and deadline were held fixed. Only *when* memory processing ran changed.
-
-| Synthetic replay, 128 observations | On demand | Pre-indexed |
-| --- | ---: | ---: |
-| Median recall latency, 5 ms deadline, idle CPU | 2.43 ms | **0.65 ms** |
-| Correct and on time, CPU shared with a competing process, 5 ms deadline | 11 / 128 | **104 / 128** |
-| Same test with a 20 ms deadline | 128 / 128 | 128 / 128 |
-
-Pre-indexing moves work ahead of the query rather than removing it: in the first row it spent a median 3.99 ms of CPU before the query. Under contention, every miss was a timeout, not a wrong answer.
-
-The ROS 2 run used real ROS 2 messages with scripted content, not a camera or robot. The timing results are local measurements on synthetic fixtures, not real-time guarantees. [Methods and raw data](verification/README.md) · [CPU stress test](verification/cpu-pressure.md) · [ROS 2 run artifacts](verification/native-jazzy.md)
 
 ## Documentation
 
@@ -138,16 +133,14 @@ The ROS 2 run used real ROS 2 messages with scripted content, not a camera or ro
 | [Usage guide](docs/usage_guide.md) | Python API, plugin interfaces, configuration, CLI, ROS 2 node |
 | [Architecture](docs/architecture.md) | Data path, time model, evidence and consistency contracts |
 | [Related work](docs/prior-art.md) | Comparison with ReMEmbR, eMEM, RobotMem, Hydra, KnowRob and others |
-| [Verification](verification/README.md) | Benchmark methods, acceptance protocol, recorded results |
 
 <details>
 <summary><b>Repository layout</b></summary>
 
 ```text
 src/robot_memory/   SDK: Memory, Query/Answer contracts, plugins, SQLite store, evidence log, CLI
-examples/           kitchen robot walkthrough, custom retriever, sample configs
+examples/           house simulation, kitchen robot walkthrough, custom retriever, sample configs
 ros2/               ROS 2 Jazzy node (topics in, recall services out) and rosbag2 sensor recorder
-verification/       benchmark scripts, acceptance protocol, recorded results
 docs/               usage guide, architecture, related work
 ```
 

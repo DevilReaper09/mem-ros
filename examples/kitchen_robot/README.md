@@ -2,6 +2,8 @@
 
 This example simulates a home robot tidying a kitchen, in one Python file. It runs on any laptop in about a second, with no ROS, GPU or model.
 
+<p align="center"><img src="../../docs/assets/kitchen-demo.svg" width="820" alt="Kitchen robot example output: memory answers with cited evidence, unknowns and timeouts."></p>
+
 ```sh
 pip install -e .                              # from the repo root, once
 python examples/kitchen_robot/run.py          # uses a temporary store

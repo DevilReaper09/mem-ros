@@ -1,0 +1,483 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="-apple-system,Segoe UI,Helvetica,sans-serif" role="img" aria-label="House simulation: a robot uses mem-ros to find moved objects">
+<rect width="860" height="330" rx="12" fill="#0d1117"/>
+<text x="20" y="30" fill="#e6edf3" font-size="16" font-weight="700">mem-ros house simulation</text>
+<text x="20" y="50" fill="#8b949e" font-size="12">The robot sees only its own room. A person moves things. When asked to fetch, it asks memory first.</text>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="102.0" y="86" fill="#8b949e" font-size="12" text-anchor="middle">kitchen</text>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="266.0" y="86" fill="#8b949e" font-size="12" text-anchor="middle">living room</text>
+<rect x="352.0" y="66" width="156.0" height="120" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="430.0" y="86" fill="#8b949e" font-size="12" text-anchor="middle">bedroom</text>
+<rect x="516.0" y="66" width="156.0" height="120" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="594.0" y="86" fill="#8b949e" font-size="12" text-anchor="middle">office</text>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="758.0" y="86" fill="#8b949e" font-size="12" text-anchor="middle">garage</text>
+<g opacity="0">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;0.03125;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="516.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="594.0" cy="166" r="11" fill="#388bfd"/><text x="594.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="690.0" y="106" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 749 s</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.03125;0.06250;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="690.0" y="106" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 750 s</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.06250;0.09375;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="690.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="690.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 751 s   ·   person moved the keys to the garage</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.09375;0.12500;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#f2cc60">▶ mug</text>
+<text x="690.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="690.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 752 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the mug  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 4 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1504</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:135</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.12500;0.15625;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="516.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="594.0" cy="166" r="11" fill="#388bfd"/><text x="594.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#f2cc60">▶ mug</text>
+<text x="690.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 753 s   ·   person moved the phone to the kitchen</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the mug  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 4 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1504</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:135</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.15625;0.18750;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="516.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="594.0" cy="166" r="11" fill="#388bfd"/><text x="594.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#f2cc60">▶ mug</text>
+<text x="690.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 754 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the mug  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 4 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1504</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:135</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.18750;0.21875;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#f2cc60">▶ mug</text>
+<text x="690.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 755 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the mug  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 4 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1504</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:135</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.21875;0.25000;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 756 s   ·   person moved the keys to the kitchen</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25000;0.28125;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 757 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.28125;0.31250;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 758 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.31250;0.34375;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="516.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="594.0" cy="166" r="11" fill="#388bfd"/><text x="594.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 759 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.34375;0.37500;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="680.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="758.0" cy="166" r="11" fill="#388bfd"/><text x="758.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 760 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.37500;0.40625;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="516.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="594.0" cy="166" r="11" fill="#388bfd"/><text x="594.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 761 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.40625;0.43750;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="516.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="594.0" cy="166" r="11" fill="#388bfd"/><text x="594.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 762 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.43750;0.46875;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="352.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="430.0" cy="166" r="11" fill="#388bfd"/><text x="430.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="362.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 763 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the bedroom)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 3 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1531</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 4 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.46875;0.50000;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="690.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 764 s   ·   person moved the remote to the garage</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the garage)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 5 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#ff7b72">✗ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 5 rooms</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1554</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.50000;0.53125;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="690.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 765 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the garage)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 5 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#ff7b72">✗ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 5 rooms</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1554</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.53125;0.56250;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="690.0" y="106" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 766 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the garage)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 5 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#ff7b72">✗ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 5 rooms</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1554</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.56250;0.59375;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="138" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 767 s   ·   person moved the remote to the living room</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the garage)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 5 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#ff7b72">✗ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 5 rooms</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1554</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 5 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.59375;0.62500;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#f2cc60">▶ phone</text>
+<text x="198.0" y="138" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 768 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the phone  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1569</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:2</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.62500;0.65625;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#f2cc60">▶ phone</text>
+<text x="198.0" y="138" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 769 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the phone  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1569</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:2</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.65625;0.68750;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#f2cc60">▶ phone</text>
+<text x="198.0" y="138" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 770 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the phone  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1569</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:2</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.68750;0.71875;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="352.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="430.0" cy="166" r="11" fill="#388bfd"/><text x="430.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#f2cc60">▶ phone</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 771 s   ·   person moved the book to the office</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the phone  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1569</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: bedroom → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:2</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.71875;0.75000;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="122" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 772 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1581</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.75000;0.78125;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="122" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 773 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1581</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.78125;0.81250;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="34.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="122" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 774 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1581</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.81250;0.84375;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="138" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 775 s   ·   person moved the phone to the living room</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#7ee787">✓ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 1 room</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1581</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.84375;0.87500;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="188.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="266.0" cy="166" r="11" fill="#388bfd"/><text x="266.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#f2cc60">▶ keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="138" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 776 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the keys  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 2 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1586</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: office → searched 3 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:10</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.87500;0.90625;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#f2cc60">▶ keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="138" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 777 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the keys  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 2 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1586</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: office → searched 3 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:10</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.90625;0.93750;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#f2cc60">▶ keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="138" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 778 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the keys  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 2 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1586</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: office → searched 3 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:10</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.93750;0.96875;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#f2cc60">▶ keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="138" font-size="12" fill="#c9d1d9">• remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 779 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the keys  (actually in the kitchen)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 2 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1586</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: office → searched 3 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:10</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.96875;1.00000;1" dur="28.8s" repeatCount="indefinite" calcMode="discrete"/>
+<rect x="24.0" y="66" width="156.0" height="120" rx="8" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+<circle cx="102.0" cy="166" r="11" fill="#388bfd"/><text x="102.0" y="170" fill="#fff" font-size="11" text-anchor="middle" font-weight="700">R</text>
+<text x="198.0" y="106" font-size="12" fill="#c9d1d9">• mug</text>
+<text x="34.0" y="106" font-size="12" fill="#c9d1d9">• keys</text>
+<text x="526.0" y="106" font-size="12" fill="#c9d1d9">• book</text>
+<text x="198.0" y="122" font-size="12" fill="#c9d1d9">• phone</text>
+<text x="198.0" y="138" font-size="12" fill="#f2cc60">▶ remote</text>
+<text x="20" y="212" fill="#8b949e" font-size="12">t = 780 s</text>
+<text x="20" y="240" fill="#e6edf3" font-size="14" font-weight="600">Request: fetch the remote  (actually in the living room)</text>
+<text x="20" y="266" font-size="13" fill="#ff7b72">✗ no memory               </text><text x="230" y="266" font-size="13" fill="#c9d1d9">memory says: no answer → searched 2 rooms</text><text x="560" y="266" font-size="12" fill="#8b949e"></text>
+<text x="20" y="286" font-size="13" fill="#7ee787">✓ last seen (built-in)    </text><text x="230" y="286" font-size="13" fill="#c9d1d9">memory says: living room → searched 1 room</text><text x="560" y="286" font-size="12" fill="#8b949e">   evidence house-1:1595</text>
+<text x="20" y="306" font-size="13" fill="#ff7b72">✗ most frequent (plugin)  </text><text x="230" y="306" font-size="13" fill="#c9d1d9">memory says: kitchen → searched 2 rooms</text><text x="560" y="306" font-size="12" fill="#8b949e">   evidence house-1:136</text>
+</g>
+</svg>

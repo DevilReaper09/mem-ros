@@ -8,7 +8,6 @@ dist/
 *.sqlite*
 *.mcap
 run/
-verification/run/
 
 # Secrets: keep API keys and credentials in .env files only
 .env
@@ -18,8 +17,9 @@ verification/run/
 *.key
 
 # Not published
-tests/
-verification/results/tests-*.txt
 prompts/
 docs/milestones.md
 .DS_Store
+
+# Tests are kept local
+tests/
