@@ -1,4 +1,4 @@
-"""mem-ros: SDK for embodied AI development with pluggable memory algorithms."""
+"""mem-ros: ROS 2 SDK for building robot memory with pluggable algorithms."""
 
 from .memory import Client, Memory, ProposalDeadline, select_action
 from .model import (

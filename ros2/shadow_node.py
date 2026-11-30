@@ -1,4 +1,4 @@
-"""Optional native ROS 2 Jazzy adapter. Run only inside a sourced, compatible ROS 2 environment.
+"""mem-ros ROS 2 Jazzy node. Run inside a sourced, compatible ROS 2 environment.
 
 Subscribes to two std_msgs/String JSON observation topics, never publishes robot commands.
 Exposes read-only std_srvs/Trigger services for a single configured entity. Run rosbag2
@@ -7,24 +7,43 @@ independently for full-fidelity, original sensor CDR; it is not the SDK's JSON e
 
 from __future__ import annotations
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, replace
+import importlib
 import json
 from pathlib import Path
 import queue
 import threading
 import uuid
 
-from robot_memory import Config, Memory, Query, SensorSample
+from robot_memory import Config, Memory, Query, Registry, SensorSample
 
 TOPICS = ("/pick/outcome", "/object/location")
+
+
+def load(a, p):
+    cfg = Config.from_file(a.config, root=a.root) if a.config else Config(a.root, topics=TOPICS)
+    if not set(TOPICS) <= set(cfg.topics):
+        p.error(f"config topics must include {', '.join(TOPICS)}")
+    cfg = replace(cfg, mode=a.mode or cfg.mode, evidence_format=a.format or cfg.evidence_format)
+    registry = None
+    if a.plugins:
+        module, _, attr = a.plugins.partition(":")
+        registry = getattr(importlib.import_module(module), attr or "registry")()
+        if not isinstance(registry, Registry):
+            p.error("--plugins must name a function that returns a robot_memory.Registry")
+    return cfg, registry
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--entity", default="cup")
-    p.add_argument("--mode", choices=["always_on", "task_only"], default="always_on")
-    p.add_argument("--format", choices=["jsonl", "mcap"], default="jsonl")
+    p.add_argument("--config", type=Path, help="robot-memory.config.v1 JSON")
+    p.add_argument(
+        "--plugins", help="module:function returning a Registry with your memory plugins"
+    )
+    p.add_argument("--mode", choices=["always_on", "task_only"])
+    p.add_argument("--format", choices=["jsonl", "mcap"])
     p.add_argument(
         "--session",
         default="shadow-" + uuid.uuid4().hex[:12],
@@ -36,6 +55,7 @@ def main(argv=None):
     if not 1 <= a.queue_cap <= 65536:
         p.error("--queue-cap must be in 1..65536")
     Query(a.session, a.entity, "last_outcome", 0, 0, a.deadline_ms)
+    cfg, registry = load(a, p)
     try:
         import rclpy
         from rclpy.node import Node
@@ -48,10 +68,7 @@ def main(argv=None):
             2,
             "Requires sourced ROS 2 Jazzy (rclpy, std_msgs, std_srvs); no native ROS runtime detected.\n",
         )
-    cfg = Config(
-        a.root, mode=a.mode, evidence_format=a.format, topics=TOPICS, segment_size=4
-    )
-    with Memory(cfg) as mem:
+    with Memory(cfg, registry) as mem:
         if mem.seal_version(a.session):
             p.error("existing session; choose a fresh --session for a new clock epoch")
         rclpy.init(args=ros_args)
@@ -175,7 +192,7 @@ def main(argv=None):
         worker.start()
         executor = MultiThreadedExecutor(num_threads=2)
         executor.add_node(node)
-        node.get_logger().info(f"Read-only shadow recorder: {a.session} ({a.mode})")
+        node.get_logger().info(f"Read-only shadow recorder: {a.session} ({cfg.mode})")
         try:
             executor.spin()
         except KeyboardInterrupt:

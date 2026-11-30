@@ -1,6 +1,6 @@
 # mem-ros usage guide
 
-mem-ros is an SDK for building embodied AI with memory. This is the reference for its Python SDK (`robot_memory`), the `mem-ros` CLI, configuration, plugins and the optional ROS 2 node. For the design rationale, see [architecture.md](architecture.md).
+mem-ros is a ROS 2 SDK for building your own robot memory. This is the reference for its Python API (`robot_memory`), plugin interfaces, configuration, the `mem-ros` CLI and the ROS 2 node. For the design rationale, see [architecture.md](architecture.md).
 
 - [Core workflow](#core-workflow)
 - [Data types](#data-types)
@@ -247,7 +247,7 @@ Benchmark harnesses (paired replay, CPU-pressure runs, repeatability soak) live 
 
 ## ROS 2 integration
 
-These steps need a sourced ROS 2 Jazzy environment. The SDK itself does not import ROS.
+These steps need a sourced ROS 2 Jazzy environment. The core library does not import ROS, so you can develop and test plugins without it.
 
 **Shadow node.** [ros2/shadow_node.py](../ros2/shadow_node.py) subscribes to `/pick/outcome` and `/object/location` (`std_msgs/String` carrying the JSON payloads above) and serves read-only `std_srvs/Trigger` services:
 
@@ -257,7 +257,26 @@ ros2 topic pub --once /object/location std_msgs/String '{data: "{\"entity\": \"c
 ros2 service call /mem_ros/recall_last_location std_srvs/srv/Trigger
 ```
 
-Options: `--mode`, `--format`, `--session`, `--queue-cap` and `--deadline-ms`. The node never publishes robot commands.
+**Your own plugins in ROS 2.** Point the node at a config file and at a function that returns your `Registry`:
+
+```sh
+export PYTHONPATH="$PWD/src:$PWD/examples"
+python ros2/shadow_node.py --root /tmp/mem-ros-shadow \
+    --config examples/custom_retriever.json --plugins custom_retriever:registry
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--root DIR` | required | Store directory |
+| `--config FILE` | built-in defaults | `robot-memory.config.v1` JSON. Its `topics` must include `/pick/outcome` and `/object/location` |
+| `--plugins module:function` | none | Imported at startup. The function must return a `robot_memory.Registry` |
+| `--entity NAME` | `cup` | Entity answered by the recall services |
+| `--mode`, `--format` | from config | Override `mode` or `evidence_format` |
+| `--session ID` | random | Unique per recording or clock epoch |
+| `--queue-cap N` | `64` | Ingest queue bound |
+| `--deadline-ms N` | `100` | Recall deadline for service calls |
+
+The node never publishes robot commands.
 
 **Raw sensor recording.** [ros2/record_sensors.sh](../ros2/record_sensors.sh) runs `ros2 bag record` to MCAP for full-fidelity camera and joint data alongside the SDK's JSON evidence. Adjust the topic list for your robot.
 

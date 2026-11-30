@@ -1,4 +1,9 @@
-"""Register a different retrieval algorithm; do not modify the policy or the recorder."""
+"""Register a different retrieval algorithm; do not modify the policy or the recorder.
+
+Standalone:  python examples/custom_retriever.py
+In ROS 2:    python ros2/shadow_node.py --root RUN --config examples/custom_retriever.json \
+                 --plugins custom_retriever:registry      (with examples/ on PYTHONPATH)
+"""
 
 import json
 from dataclasses import asdict
@@ -36,11 +41,14 @@ class MostRecentSlip:
         return Answer("ok", p.value, p.evidence, "last_slip")
 
 
+def registry():
+    return Registry().register("retriever", "last_slip", MostRecentSlip)
+
+
 def main():
-    registry = Registry().register("retriever", "last_slip", MostRecentSlip)
     with (
         TemporaryDirectory() as root,
-        Memory(Config(root, retriever="last_slip"), registry) as m,
+        Memory(Config(root, retriever="last_slip"), registry()) as m,
     ):
         m.capture(
             SensorSample(

@@ -1,6 +1,6 @@
 # Related work
 
-mem-ros is an SDK for embodied AI development with memory algorithms: it provides the contracts, storage, evidence log and plugin interfaces, rather than one fixed memory algorithm. ROS recording, episodic retrieval, semantic search and memory consolidation all have working precedents. This page maps the landscape, shows where mem-ros fits, and lists what it builds on rather than rebuilds. Star counts and activity were read from the GitHub API on 2026-11-29.
+mem-ros is a ROS 2 SDK for building robot memory: it provides the contracts, storage, evidence log and plugin interfaces, rather than one fixed memory algorithm. ROS recording, episodic retrieval, semantic search and memory consolidation all have working precedents. This page maps the landscape, shows where mem-ros fits, and lists what it builds on rather than rebuilds. Star counts and activity were read from the GitHub API on 2026-11-29.
 
 ## Landscape
 

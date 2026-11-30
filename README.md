@@ -1,8 +1,8 @@
 # mem-ros
 
-**A Python SDK for building embodied AI with memory.** mem-ros gives ROS 2 robots and embodied agents a memory layer you can program against. Plug in your own memory algorithms to write, consolidate and retrieve memories. mem-ros records a robot's sensor history and answers questions such as *"where did I last see the mug?"* or *"did my last grasp slip?"*. Each answer cites the exact observations behind it, respects a deadline, and is limited to what the robot knew at decision time. When memory can't answer reliably, it says `unknown`, `stale`, `conflict` or `timeout` instead of guessing. The policy still decides what to do.
+**A ROS 2 SDK for building your own robot memory.** mem-ros handles recording, evidence, timing and the policy-facing API. You write the memory algorithm: how observations become memories, how they're consolidated, and how they're retrieved. mem-ros records a robot's sensor history and answers questions such as *"where did I last see the mug?"* or *"did my last grasp slip?"*. Each answer cites the exact observations behind it, respects a deadline, and is limited to what the robot knew at decision time. When memory can't answer reliably, it says `unknown`, `stale`, `conflict` or `timeout` instead of guessing. The policy still decides what to do.
 
-Memory algorithms are plugins. Writers, retrievers, consolidators and stores sit behind small Python interfaces, so you can develop a new algorithm, drop it into a robot's policy loop without changing the policy, and compare it against other algorithms on the same recorded history.
+Memory algorithms are plugins. Writers, retrievers, consolidators and stores sit behind small Python interfaces. You can develop an algorithm on your laptop without ROS, run the same plugin inside a ROS 2 node, and compare it against other algorithms on the same recorded history.
 
 ![mem-ros architecture: capture observations, write and consolidate memory, store events and facts, then retrieve evidence for the policy.](docs/assets/memory-flow.svg)
 
@@ -38,7 +38,26 @@ mem-ros compare --root /tmp/mem-ros/compare --seed 7   # on-demand vs pre-indexe
 
 **Next:** the [usage guide](docs/usage_guide.md) has the full Python API, CLI, configuration and plugin reference.
 
-## Using it in a policy
+## Build your own memory project
+
+One plugin file covers the whole workflow, from laptop to robot:
+
+1. **Write an algorithm.** Implement one method, for example `retrieve(query, snapshot) -> Answer` for a retriever. See [examples/custom_retriever.py](examples/custom_retriever.py).
+2. **Register it.** `Registry().register("retriever", "my_retriever", MyRetriever)`, then select it by name in a [config file](examples/custom_retriever.json).
+3. **Develop offline.** Call `Memory(config, registry)` directly in Python, with no ROS, and replay recorded histories against it.
+4. **Run it on a ROS 2 robot.** The same plugin loads into the mem-ros node:
+
+```sh
+source /opt/ros/jazzy/setup.bash
+export PYTHONPATH="$PWD/src:$PWD/examples"
+python ros2/shadow_node.py --root run --config examples/custom_retriever.json \
+    --plugins custom_retriever:registry
+ros2 service call /mem_ros/recall_last_outcome std_srvs/srv/Trigger
+```
+
+The [usage guide](docs/usage_guide.md#plugins) documents every plugin interface, and the [ROS 2 section](docs/usage_guide.md#ros-2-integration) covers topics, services and node flags.
+
+## Using memory in a policy
 
 ```python
 from robot_memory import Config, Memory, Query, SensorSample, select_action
@@ -95,14 +114,20 @@ Pre-indexing moves work ahead of the query (in the first row it spent a median 3
 ```text
 src/robot_memory/   SDK: Memory, Query/Answer contracts, plugins, SQLite store, evidence log, CLI
 examples/           kitchen_robot walkthrough, custom retriever, sample config
-ros2/               optional ROS 2 Jazzy shadow node and rosbag2 sensor recorder
+ros2/               ROS 2 Jazzy node (topics in, recall services out) and rosbag2 sensor recorder
 verification/       benchmark scripts, acceptance protocol, recorded results
 docs/               usage guide, architecture, related work
 ```
 
 ## Scope and limitations
 
-The [ROS 2 shadow node](ros2/shadow_node.py) handles structured pick and location messages. It doesn't yet turn arbitrary bag topics such as images into evidence. Live cameras, VLM inference, physical manipulation and multi-month retention have not been verified. The next steps are a disk-backed range index for long runs, ROS topic and QoS allowlists, and process isolation for model plugins.
+The [ROS 2 node](ros2/shadow_node.py) currently ingests JSON pick and location messages over `std_msgs/String` and serves `last_outcome` and `last_location` through `std_srvs/Trigger`. It doesn't yet turn arbitrary topics such as images into evidence. The core SDK is pure Python, so it also runs without ROS. Live cameras, VLM inference, physical manipulation and multi-month retention have not been verified. The roadmap toward a full ROS 2 package:
+
+- a colcon/ament package with typed `.msg`/`.srv` interfaces and a launch file
+- ROS parameters in place of CLI flags
+- generic topic ingestion with QoS allowlists
+- a disk-backed range index for long runs
+- process isolation for model plugins
 
 ## Author
 

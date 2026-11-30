@@ -1,0 +1,5 @@
+{
+  "schema": "robot-memory.config.v1",
+  "retriever": "last_slip",
+  "topics": ["/pick/outcome", "/object/location"]
+}
