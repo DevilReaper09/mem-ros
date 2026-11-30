@@ -15,19 +15,34 @@ Write the memory algorithm. mem-ros handles recording, evidence, deadlines and t
 
 <img src="docs/assets/house-sim.svg" width="820" alt="House simulation: a robot patrols rooms while a person moves objects; three memory algorithms answer fetch requests with cited evidence.">
 
+<sub>A robot patrols a house while a person moves things around. When asked to fetch an object, it asks memory where to look. Three memory algorithms answer from the same history, and each answer cites the sensor reading behind it.</sub>
+
 </div>
 
-## Why mem-ros?
+## Why it's useful
 
-A robot that remembers *"the mug slipped last time"* or *"I last saw the keys on the counter"* can make better decisions. But a memory that guesses, leaks future information into past decisions, or blocks the control loop is worse than none. mem-ros lets you build memory algorithms that are safe to put in a policy loop:
+Robots and embodied AI agents forget. Ask one to fetch the keys, and without memory it searches room by room. Bolting a memory onto a robot is risky: memory that guesses, uses information the robot didn't have yet, or stalls the control loop makes decisions worse.
 
-- 🧩 **Pluggable algorithms.** Writers, retrievers, consolidators and stores are small Python interfaces. You can swap in your own, from a simple rule to a vector-database or VLM pipeline, without touching the policy.
-- 🔎 **Evidence for every answer.** Each answer cites `session:seq` observation IDs, re-verified against checksummed raw recordings before it's returned.
-- ⏱️ **Deadline-bounded recall.** The caller gets an answer back within its deadline. A late result is reported as `timeout`, never returned as a delayed guess.
-- 🕰️ **Causal by construction.** A query is pinned to what the robot knew at decision time, so later messages never leak into an earlier decision, and you can replay that decision exactly.
-- 🤷 **Honest non-answers.** When memory can't answer reliably it returns `unknown`, `stale` or `conflict`, and the policy falls back to observing.
-- 🛡️ **Model output is advisory.** A vision-language model can *propose* memories through a narrow client. Only trusted code can assert facts.
-- 🤖 **From laptop to robot.** The core is pure Python with zero dependencies. The same plugin runs offline or inside the ROS 2 node, and records to JSONL or [MCAP](https://mcap.dev).
+mem-ros is the layer between a robot's sensors and its decision-making. It turns sensor history into answers the robot can safely act on, and lets you plug in and compare your own memory algorithms.
+
+> **Result:** in the [house simulation](#simulation), a robot using mem-ros finds a moved object on the first try **3× as often** as one without memory (**68% vs 22%**), and searches **31% fewer rooms**. Reproduce it in 2 seconds with `python examples/house_sim/sim.py`.
+
+**What you can build with it**
+
+| You want to… | mem-ros gives you |
+| --- | --- |
+| Give a robot or VLM agent memory of what it saw and did | Ask *"where did I last see the mug?"* (`last_location` of `mug`) and get `sink`, plus the sensor message that proves it |
+| Develop a new memory algorithm | One-method plugin interfaces for writing, consolidating, retrieving and storing memories |
+| Compare algorithms fairly | Replay the identical sensor history through each one and score the answers |
+| Debug why a robot made a decision | Every answer is pinned to what the robot knew at that moment and can be replayed exactly |
+| Move from laptop to robot | The same plugin runs in pure Python or inside the ROS 2 node, with zero dependencies |
+
+**What makes it trustworthy**
+
+- 🔎 **Evidence for every answer.** Answers cite observation IDs that are re-verified against checksummed recordings.
+- 🕰️ **No peeking into the future.** A query only sees what the robot had received at decision time.
+- ⏱️ **Never blocks the robot.** Recall always returns within its deadline. A late result is reported as `timeout`, never returned late.
+- 🤷 **Says "I don't know".** It returns `unknown`, `stale` or `conflict` instead of guessing, and a VLM can only *propose* memories, never assert facts.
 
 <p align="center">
   <img src="docs/assets/memory-flow.svg" width="820" alt="mem-ros architecture: capture observations, write and consolidate memory, store events and facts, then retrieve evidence for the policy.">
